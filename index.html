@@ -364,10 +364,15 @@ b,strong,h1,h2,h3,dt,th{font-weight:600}
 .mk-tel .mk-pant img{height:100%;object-fit:cover;object-position:top}
 .mk-tel .ap-img::before{content:"";position:absolute;top:15px;left:50%;transform:translateX(-50%);width:62px;height:17px;border-radius:10px;background:#000;z-index:2}
 /* laptop para presentaciones */
-.mk-laptop .ap-img{width:92%}
-.mk-laptop .mk-pant{border:10px solid #18181b;border-bottom-width:14px;border-radius:14px 14px 4px 4px;background:#000;aspect-ratio:16/10}
+.mk-laptop .ap-img{width:100%;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 50px -22px rgba(20,30,60,.45),0 0 0 1px rgba(0,0,0,.06)}
+.mk-laptop .mk-bar{display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;background:#f1f1f3;border-bottom:1px solid #e4e4e8}
+.mk-laptop .mk-bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}
+.mk-laptop .mk-bar i:nth-child(2){background:#febc2e}
+.mk-laptop .mk-bar i:nth-child(3){background:#28c840}
+.mk-laptop .mk-bar b{display:none}
+.mk-laptop .mk-pant{background:#0b0b0c;aspect-ratio:16/10}
 .mk-laptop .mk-pant img{height:100%;object-fit:contain;background:#0b0b0c}
-.mk-laptop .mk-base{display:block;height:12px;margin:0 -8%;background:linear-gradient(#d9dadd,#b8babf);border-radius:0 0 14px 14px;box-shadow:0 22px 30px -16px rgba(0,0,0,.45)}
+.mk-laptop .mk-base{display:none;height:12px;margin:0 -8%;background:linear-gradient(#d9dadd,#b8babf);border-radius:0 0 14px 14px;box-shadow:0 22px 30px -16px rgba(0,0,0,.45)}
 .mk-laptop .mk-base::after{content:"";display:block;width:16%;height:5px;margin:0 auto;background:#a9abb0;border-radius:0 0 6px 6px}
 /* hoja / documento apilado */
 .mk-hoja .ap-img{width:78%;background:#fff;padding:10px;border-radius:4px;box-shadow:0 26px 40px -22px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.05)}
@@ -381,13 +386,16 @@ b,strong,h1,h2,h3,dt,th{font-weight:600}
 /* libre: ya es mockup */
 .mk-libre .ap-img{width:100%;border-radius:16px;overflow:hidden;box-shadow:0 30px 50px -24px rgba(0,0,0,.4)}
 @media (prefers-reduced-motion:reduce){.ap-img{transition:none;transform:rotate(var(--rz))}}
-.deck{display:flex;flex-direction:column;align-items:center;margin:10px 0 46px;perspective:1400px}
-.deck-pc{width:min(720px,100%)}.deck-cap{align-self:stretch;text-align:center}
+.deck{margin:10px 0 46px}
+.deck-pc .ap-img{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.deck-pc .mk-pant{aspect-ratio:var(--ar,16/10);background:#fff}
+.deck-pc .mk-pant img{height:100%;object-fit:contain}
+.deck .deck-cap{color:inherit;font-weight:500;margin:0 0 4px}
 .deck-pc .mk-pant{position:relative}
 .deck-pc .mk-pant img{position:absolute;inset:0;opacity:0;transform:scale(1.03);transition:opacity .6s,transform .8s}
 .deck-pc .mk-pant img.on{opacity:1;transform:none}
-.deck-tira{display:flex;gap:10px;margin-top:14px;overflow-x:auto;max-width:100%;padding:6px 4px}
-.deck-tira button{flex:none;width:86px;aspect-ratio:16/10;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#111;cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s,transform .2s}
+.deck-tira{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;max-width:100%;padding:6px 0}
+.deck-tira button{flex:none;width:72px;aspect-ratio:16/10;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#111;cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s,transform .2s}
 .deck-tira button img{width:100%;height:100%;object-fit:cover;display:block}
 .deck-tira button.on,.deck-tira button:hover{opacity:1;border-color:#3f97c9;transform:translateY(-3px)}
 .vitrina{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin:28px 0 8px}
@@ -402,6 +410,21 @@ b,strong,h1,h2,h3,dt,th{font-weight:600}
 .giro-sombra{position:absolute;bottom:7%;left:50%;width:46%;height:16px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.35),transparent 70%);transform:translateX(-50%) scaleX(var(--sx,1))}
 
 .giro figcaption{font-size:.84rem;color:var(--gris);margin-top:10px;text-align:center}
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center;margin:34px 0 44px}
+.split-txt .split-ey{display:block;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acento);margin-bottom:10px}
+.split .split-txt h3{font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.12;letter-spacing:-.02em;text-transform:none;font-weight:600;color:inherit;margin:0 0 12px}
+.split-txt p{color:var(--gris);line-height:1.55;margin:0 0 14px}
+.split-txt small{display:block;font-size:.8rem;color:var(--gris)}
+.mw{margin:0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 34px 60px -28px rgba(20,30,60,.45),0 0 0 1px rgba(0,0,0,.07)}
+.mw-bar{position:relative;display:flex;align-items:center;gap:7px;height:34px;padding:0 13px;background:linear-gradient(#f6f6f7,#ececee);border-bottom:1px solid #dcdce0}
+.mw-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.mw-bar i:nth-child(2){background:#febc2e}
+.mw-bar i:nth-child(3){background:#28c840}
+.mw-bar b{position:absolute;left:70px;right:70px;text-align:center;font:500 12px/34px -apple-system,Helvetica,sans-serif;color:#77777c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mw-scroll{height:min(460px,62vw);overflow-y:auto;overscroll-behavior:contain;background:#fff;scrollbar-width:thin;outline:none}
+.mw-scroll:focus-visible{box-shadow:inset 0 0 0 3px #3f97c9}
+.mw-scroll img{display:block;width:100%;height:auto}
+@media (max-width:760px){.split{grid-template-columns:1fr}.split .mw{order:-1}}
 .lap{margin:30px auto 10px;width:min(900px,100%)}
 .lap-tapa{border:12px solid #18181b;border-bottom-width:18px;border-radius:18px 18px 6px 6px;background:#18181b;box-shadow:0 40px 60px -30px rgba(0,0,0,.5)}
 .lap-bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#f1f1f3;border-radius:6px 6px 0 0}
@@ -622,6 +645,7 @@ const AREAS = [
 const P = {
   "enterx": {titulo: "EnterX: una marca para empresas, desde cero", marca: "ENTER", tipo: "Trabajo", anio: "2026",
     portada: "img/enterx/logo-portada.webp",
+    pantallaTxt: ["Manual de marca", "La marca, explicada en un solo lugar", "Un documento navegable que reúne qué es EnterX, qué significa el símbolo, cómo habla la marca y sus reglas de uso, para que cualquier equipo la aplique igual."],
     pantalla: ["img/p/enterx/manual-marca.webp", "EnterX · Manual de marca"],
     resumen: "Concepto, identidad, voz de marca, merch y materiales para la unidad B2B de ENTER.",
     reto: "ENTER necesitaba hablarle a empresas con una marca propia, distinta a la de su escuela para estudiantes.",
@@ -765,6 +789,7 @@ const P = {
     resumen: "Diseño y optimización de la web, pensada para convertir.",
     hice: ["Co-lideré con el líder de TI el diseño y la optimización de la web.", "Propuse la estructura, los contenidos y las mejoras orientadas a conversión."],
     link: ["https://enterx.pe", "Ver enterx.pe"],
+    pantallaTxt: ["Sitio web", "enterx.pe", "Estructura, contenidos y mejoras pensadas para que una empresa entienda los servicios y pida una conversación."],
     pantalla: ["img/p/landing/enterx.webp", "enterx.pe"],
     imgs: []},
   "move": {titulo: "MOVE: marca y landing de una app de nutrición", marca: "MOVE", tipo: "Académico", anio: "2026",
@@ -772,6 +797,7 @@ const P = {
     resumen: "Identidad y landing para una app de nutrición, actividad y progreso.",
     hice: ["Identidad de marca: logo, ícono de la app, paleta (naranja, lila y crema) y moodboard con frases como «Ideas in motion» y «Movement builds what’s next».", "Aplicaciones: app, tarjeta y tote bag.", "Concepto, copy y diseño de la landing.", "Páginas de inicio, precios, testimonios, preguntas frecuentes y compra."],
     link: ["https://naaria.github.io/move.pe/", "Ver la landing"],
+    pantallaTxt: ["Landing", "La landing de MOVE", "Concepto, copy y diseño de una landing con inicio, precios, testimonios, preguntas frecuentes y compra, con la identidad de la marca aplicada."],
     pantalla: ["img/p/landing/move.webp", "naaria.github.io/move.pe"],
     imgs: [["img/p/move/m-logo.webp", "Movement builds what’s next"], ["img/p/move/m-energy.webp", "Energy, focus, progress, move"], ["img/p/move/m-app.webp", "Ícono en el celular"], ["img/p/move/m-paleta.webp", "Paleta de color"], ["img/p/move/m-letra.webp", "La m como elemento gráfico"], ["img/p/move/m-negro.webp", "Logo en negro"], ["img/p/move/m-ideas.webp", "Ideas in motion"], ["img/p/move/m-tarjeta.webp", "Tarjeta"], ["img/p/move/m-progress.webp", "Progress looks good on you"], ["img/p/move/m-tote.webp", "Tote bag"], ["img/p/move/m-people.webp", "Same people, a brighter next step"], ["img/p/move/logo.webp", "Logo"], ["img/p/move/icono.webp", "Ícono de la app"]]},
   "enter-merch": {titulo: "Merch para egresados de Enter", marca: "Enter Tech School", tipo: "Trabajo", anio: "2026",
@@ -786,6 +812,7 @@ const P = {
     reto: "Un creador de contenido de tecnología necesitaba presentar su audiencia y su propuesta a las marcas de forma profesional.",
     hice: ["Ordené su historia y su propuesta de valor para marcas.", "Estructura, copy y diseño de la landing.", "Publiqué la web, lista para enviar a marcas."],
     link: ["https://kitmedia-axel.vercel.app", "Ver la landing"],
+    pantallaTxt: ["Media kit web", "Una web para presentarse a las marcas", "Su historia, su audiencia y su propuesta de valor en una sola página, lista para enviar."],
     pantalla: ["img/p/landing/axel.webp", "kitmedia-axel.vercel.app"],
     imgs: []},
   "direccion-web": {titulo: "Rediseño web de Dirección Estratégica", marca: "Dirección Estratégica", tipo: "Prácticas", anio: "2024",
@@ -800,6 +827,7 @@ const P = {
     reto: "Los equipos académico, comercial y de operaciones le pedían a marketing los mismos archivos una y otra vez por chat, y muchas veces usaban versiones viejas.",
     hice: ["Reuní todos los recursos en seis secciones: plantillas de diseño (PPT, Kick Off, Demo Day, flyers, cabeceras de correo, paid media), brochures de cada programa, brochures editables en Canva, recursos de marca (brandbook, fondos de Zoom, PPT comercial B2B, fotos de perfil para grupos de clase), certificados y Enters Benefits.", "Creé con IA un buscador: escribes lo que necesitas («brochure de ciberseguridad», «plantilla para kick off») y responde solo con el link exacto y una línea de contexto.", "Agregué un botón para pedirle al equipo de marketing lo que no está en el hub.", "Dejé cada recurso con su versión vigente, para que nadie trabaje con archivos desactualizados."],
     res: "Los equipos encuentran solos lo que necesitan en segundos y marketing deja de responder las mismas solicitudes.",
+    pantallaTxt: ["Herramienta interna", "Todos los recursos, en una sola página", "Plantillas, brochures, recursos de marca y certificados ordenados por secciones, con un buscador con IA que entrega el link exacto."],
     pantalla: ["img/p/landing/hub.webp", "Marketing Hub · uso interno"],
     imgs: [["img/p/marketing-hub/buscador.webp", "Buscador con IA"]]},
   "aitana": {titulo: "ai.tana: asistente de contenido con IA", marca: "Enter Tech School", tipo: "Trabajo", anio: "2026",
@@ -808,6 +836,7 @@ const P = {
     reto: "Cada mes el equipo empezaba de cero: ideas sueltas, prompts improvisados, piezas que no seguían la misma línea y muchos mensajes a la IA (y tokens) gastados en correcciones.",
     hice: ["Diseñé el flujo mensual en cuatro pasos: grilla, producción, copies y publicación.", "Grilla mensual: un prompt que, con la estrategia del mes pegada, genera todas las ideas (4–5 posts por semana, 70% educativo y 30% conversión) para curarlas y cargarlas en ClickUp.", "Carruseles educativos: Claude entrega el carrusel en HTML con el sistema de diseño de Enter; el equipo lo revisa en un visor, corrige textos, lo captura, le pone el fondo del color de cada programa en Shots.so y lo cierra en Canva.", "Reels: un prompt que entrega el guion con indicaciones de escena y, en el mismo mensaje, los copies para Instagram, TikTok y LinkedIn.", "Flyers de pauta: templates en el Marketing Asset Hub de Canva y un prompt de boceto para conceptos nuevos.", "Copies en batch al final de cada sesión, y una guía de «edítalo tú vs. pídeselo a Claude» para ahorrar tokens.", "Paleta de color por programa (Desarrollo Web, Análisis de Datos, Ciberseguridad, Soluciones con IA) para que todo se vea de la misma familia."],
     res: "Cualquier persona del equipo puede producir el contenido del mes con el mismo nivel de calidad y la misma voz de marca, sin depender de quien lo diseñó.",
+    pantallaTxt: ["Herramienta interna", "La base de operaciones del contenido", "Prompts listos, el flujo del mes y las herramientas a un clic para producir todo con la misma calidad y voz de marca."],
     pantalla: ["img/p/landing/aitana.webp", "ai.tana · Content HQ"],
     imgs: []},
   "benefits": {titulo: "Enters Benefits: ranking de reconocimiento", marca: "Enter Tech School", tipo: "Trabajo", anio: "2025 \u2013 2026",
@@ -816,6 +845,7 @@ const P = {
     reto: "Cada edición del ranking se armaba a mano: registrar a cada estudiante, ordenar por programa, redactar y diseñar la pieza para la comunidad.",
     hice: ["Creé una herramienta web para registrar a los estudiantes que cumplen los tres pilares, uno por uno o en carga masiva pegando la lista por programa.", "Cada estudiante queda etiquetado con su bootcamp (CODE, CYBER, DATA o IA) con el color de cada programa.", "Con un clic genera la pieza «¿Quién está dominando el juego?»: el ranking en dos columnas, listo para capturar y compartir con la comunidad.", "Panel con totales por estudiantes y programas, exportación a CSV para el registro y opción de limpiar la edición para empezar la siguiente.", "Lo conecté al Marketing Hub junto con los beneficios para estudiantes y para leads."],
     res: "El ranking de cada edición sale en minutos y siempre con el mismo diseño, sin redactar ni diagramar cada caso.",
+    pantallaTxt: ["Herramienta interna", "El panel del ranking", "Registro de estudiantes por programa, totales y la pieza del ranking lista para compartir con un clic."],
     pantalla: ["img/p/landing/benef-admin.webp", "Enters Benefits · panel"],
     imgs: [["img/p/landing/benef-rank.webp", "La pieza del ranking, lista para compartir (nombres de ejemplo)"], ["img/enter/enters-benefits.webp", "Enters Benefits en redes"]]},
   "copiloto": {titulo: "Copiloto de EnterX", marca: "EnterX", tipo: "Trabajo", anio: "2026",
@@ -975,8 +1005,8 @@ function vistaProyecto(a, k) {
   const slides = apoyo.filter(([f]) => pista(f) === 'laptop');
   const deck = slides.length >= 3;
   const resto = deck ? apoyo.filter(([f]) => pista(f) !== 'laptop') : apoyo;
-  const deckHtml = deck ? `<div class="deck"><figure class="mk mk-laptop deck-pc"><button class="ap-img" aria-label="Ver presentación en grande"><span class="mk-pant">${slides.map(([f, c], i) => `<img ${i ? 'loading="lazy" ' : ''}src="${f}" alt="${c}" data-cap="${c}" class="${i ? '' : 'on'}">`).join('')}</span><span class="mk-base"></span></button><figcaption class="deck-cap">${slides[0][1]}</figcaption></figure>
-    <div class="deck-tira" role="tablist">${slides.map(([f, c], i) => `<button role="tab" aria-label="${c}" class="${i ? '' : 'on'}" data-i="${i}"><img loading="lazy" src="${f}" alt=""></button>`).join('')}</div></div>` : '';
+  const deckHtml = deck ? `<div class="deck split"><div class="split-txt"><span class="split-ey">Presentación</span><h3>${(p.deckTxt || [])[0] || 'Recorre la presentación'}</h3>${(p.deckTxt || [])[1] ? `<p>${p.deckTxt[1]}</p>` : ''}<p class="deck-cap">${slides[0][1]}</p><small class="deck-n">1 / ${slides.length}</small>
+    <div class="deck-tira" role="tablist">${slides.map(([f, c], i) => `<button role="tab" aria-label="${c}" class="${i ? '' : 'on'}" data-i="${i}"><img loading="lazy" src="${f}" alt=""></button>`).join('')}</div></div><figure class="mw deck-pc"><div class="mw-bar"><i></i><i></i><i></i><b>Presentación</b></div><button class="ap-img" aria-label="Ver presentación en grande"><span class="mk-pant">${slides.map(([f, c], i) => `<img ${i ? 'loading="lazy" ' : ''}src="${f}" alt="${c}" data-cap="${c}" class="${i ? '' : 'on'}">`).join('')}</span></button></figure></div>` : '';
   const apoyoHtml = apoyo.length ? `<section class="apoyo-sec"><h3>Proceso y material de apoyo</h3>${deckHtml}<div class="apoyo">${resto.map(([f, c], i) => `<figure class="mk mk-${pista(f)}" data-url="${urlDe(f)}" style="--rz:${((i % 3) - 1) * 1.6}deg"><button class="ap-img" aria-label="${c}"><span class="mk-bar"><i></i><i></i><i></i><b>${urlDe(f)}</b></span><span class="mk-pant"><img loading="lazy" src="${f}" alt="${c}" data-cap="${c}"></span><span class="mk-base"></span></button><figcaption>${c}</figcaption></figure>`).join('')}</div></section>` : '';
   const dos = n > 8, n1 = dos ? Math.ceil(n * 0.42) : n;
   const rnd = i => ((Math.sin(i * 12.9898 + k.length * 7.1) * 43758.5453) % 1 + 1) % 1;
@@ -990,7 +1020,7 @@ function vistaProyecto(a, k) {
   const idx = a.proyectos.indexOf(k), sig = a.proyectos[(idx + 1) % a.proyectos.length];
   cuerpo.innerHTML = `<a class="volver" href="#/${a.id}">← ${a.nombre}</a>
     <header class="v-head"><div class="chips">${tag(p)}<span>${meta(p)}</span></div><h2>${p.titulo}</h2><p>${p.resumen}</p></header>
-    ${p.pantalla ? `<figure class="lap"><div class="lap-tapa"><div class="lap-bar"><i></i><i></i><i></i><b>${p.pantalla[1]}</b></div><div class="lap-scroll" tabindex="0" aria-label="Vista de ${p.pantalla[1]}: desliza para recorrerla"><img src="${p.pantalla[0]}" alt="Captura completa de ${p.pantalla[1]}"></div></div><div class="lap-base"></div><figcaption>Desliza dentro de la pantalla para recorrerla ↕</figcaption></figure>` : ''}
+    ${p.pantalla ? `<div class="split"><div class="split-txt"><span class="split-ey">${(p.pantallaTxt || [])[0] || 'Vista completa'}</span><h3>${(p.pantallaTxt || [])[1] || p.pantalla[1]}</h3>${(p.pantallaTxt || [])[2] ? `<p>${p.pantallaTxt[2]}</p>` : ''}<small>Desliza dentro de la ventana para recorrerla ↕</small></div><figure class="mw"><div class="mw-bar"><i></i><i></i><i></i><b>${p.pantalla[1]}</b></div><div class="lap-scroll mw-scroll" tabindex="0" aria-label="Vista de ${p.pantalla[1]}: desliza para recorrerla"><img src="${p.pantalla[0]}" alt="Captura completa de ${p.pantalla[1]}"></div></figure></div>` : ''}
     ${p.grupos ? `<div class="desfs">${p.grupos.map(([n, d, ims], g) => `<section class="desf"><header><span class="desf-n">0${g + 1}</span><div><h3>${n}</h3><p>${d}</p></div></header><div class="desf-fotos">${ims.map((f, i) => `<button class="desf-f" style="--r:${[-3, 1.5, 4][i % 3]}deg" aria-label="${n}, foto ${i + 1}"><img loading="lazy" src="${f}" alt="${n}" data-cap="${n}"></button>`).join('')}</div></section>`).join('')}</div>` : ''}
     ${p.giro ? `<div class="vitrina">${p.giro.map(([fr, es, c, t]) => `<figure class="giro ${t}"><div class="giro-esc" tabindex="0" aria-label="${c}: arrastra para girar"><div class="giro-obj"><img class="cara" src="${fr}" alt="${c}, frente" draggable="false"><img class="cara atras${es ? '' : ' espejo'}" src="${es || fr}" alt="${c}, espalda" draggable="false"></div><i class="giro-sombra"></i></div><figcaption>${c} · arrastra para girar</figcaption></figure>`).join('')}</div>` : ''}
     ${gal && !p.giro ? `<div class="orbita" style="--alto:${n > 8 ? 660 : 560}px"><div class="eje"><i class="tr"></i><i class="fr"></i><span>${k}</span></div>${gal}</div>` : ''}
@@ -1022,7 +1052,9 @@ function vistaProyecto(a, k) {
   if (dk) {
     const sl = [...dk.querySelectorAll('.mk-pant img')], th = [...dk.querySelectorAll('.deck-tira button')], cap = dk.querySelector('.deck-cap');
     let cur = 0, t;
-    const ir = n => { cur = (n + sl.length) % sl.length; sl.forEach((x, i) => x.classList.toggle('on', i === cur)); th.forEach((x, i) => x.classList.toggle('on', i === cur)); cap.textContent = sl[cur].dataset.cap; };
+    const fija = () => { if (sl[0].naturalWidth) dk.querySelector('.deck-pc .mk-pant').style.setProperty('--ar', sl[0].naturalWidth + '/' + sl[0].naturalHeight); };
+    sl[0].complete ? fija() : sl[0].addEventListener('load', fija, {once: true});
+    const ir = n => { cur = (n + sl.length) % sl.length; sl.forEach((x, i) => x.classList.toggle('on', i === cur)); th.forEach((x, i) => x.classList.toggle('on', i === cur)); cap.textContent = sl[cur].dataset.cap; const dn = dk.querySelector('.deck-n'); if (dn) dn.textContent = (cur + 1) + ' / ' + sl.length; };
     const auto = () => { clearInterval(t); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) t = setInterval(() => { if (!document.body.contains(dk)) return clearInterval(t); ir(cur + 1); }, 3200); };
     th.forEach((b, i) => b.onclick = () => { ir(i); auto(); });
     dk.querySelector('.deck-pc .ap-img').onclick = () => abrirLB(sl.map(x => ({src: x.src, cap: x.dataset.cap})), cur);
