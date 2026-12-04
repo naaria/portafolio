@@ -508,6 +508,8 @@ b,strong,h1,h2,h3,dt,th{font-weight:600}
 .tel .ig.li .sld{aspect-ratio:1;background:#000}
 .post-copy{max-height:560px;overflow-y:auto;padding:22px 24px;border-radius:18px;background:var(--suave);font-size:.92rem;line-height:1.55;scrollbar-width:thin}
 .post-copy p{margin:0 0 10px}
+.destaca-img{margin:0;text-align:center}.destaca-img img{max-height:420px;max-width:100%;filter:drop-shadow(0 24px 30px rgba(20,30,60,.25))}
+.hero-img.ancha{max-width:860px}
 .hero-img{max-width:540px;margin:22px auto 10px}
 .historia{margin:26px 0 10px}
 .hist-c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,5vw,60px);align-items:center;padding:34px 0;border-top:1px solid var(--linea)}
@@ -909,7 +911,8 @@ const P = {
     portada: "img/p/alumni-night/anuncio.webp",
     resumen: "Piezas e invitaciones para la ceremonia de graduación de Enter Tech School.",
     hice: ["Ayudé al equipo de Enter Tech School a crear las piezas del Enter Alumni Night.", "Diseñé las invitaciones personalizadas para los instructores."],
-    imgs: [["img/p/alumni-night/anuncio.webp", "Anuncio del evento"], ["img/p/alumni-night/invitacion.webp", "Invitación a instructores"]]},
+    imgs: [],
+    secciones: [{tipo: "fila", t: "El evento y las invitaciones", imgs: [["img/p/alumni-night/anuncio.webp", "Anuncio del evento"], ["img/p/alumni-night/invitacion.webp", "Invitación a instructores"]]}]},
   "impulsa": {titulo: "Tour de la Moda: la edición Cusco", marca: "Chio Lecca Fashion School", tipo: "Trabajo", anio: "2024",
     portada: "img/cards/chiolecca.webp",
     resumen: "Gestioné la edición Cusco desde Lima: aliados, local, inscripciones, contenidos, prensa e invitados.",
@@ -993,17 +996,23 @@ const P = {
     imgs: []},
 
   "cetemin-beneficios": {titulo: "Beneficios para colaboradores de CETEMIN", marca: "EnterX × CETEMIN", tipo: "Trabajo", anio: "2026",
-    portada: "img/p/cetemin-beneficios/s6.webp?v=2",
+    portada: "img/cetemin/cetemin-x-enter.webp",
     resumen: "Presentación de la alianza para que los colaboradores de CETEMIN y sus familias estudien en Enter.",
     reto: "Explicar a los colaboradores de un cliente un beneficio educativo con varios programas, precios y condiciones, de forma simple y atractiva.",
     hice: ["Diseñé y redacté la presentación: quiénes son los beneficiarios (colaboradores, padres, hermanos, hijos y cónyuges), los bootcamps, la ruta de aprendizaje, los precios especiales y los términos.", "Junté a las mascotas de Enter y de CETEMIN para mostrar la alianza de forma cercana."],
     imgs: [["img/p/cetemin-beneficios/s1.webp", "Portada"], ["img/p/cetemin-beneficios/s2.webp", "Tu compromiso en CETEMIN abre puertas en Enter"], ["img/p/cetemin-beneficios/s3.webp", "¿Quiénes son los beneficiarios?"], ["img/p/cetemin-beneficios/s4.webp", "Nuestros bootcamps"], ["img/p/cetemin-beneficios/s5.webp", "Ruta de aprendizaje"], ["img/p/cetemin-beneficios/s6.webp", "Descubre tu beneficio"], ["img/p/cetemin-beneficios/s7.webp", "Términos y condiciones"], ["img/p/cetemin-beneficios/s8.webp", "Cierre"]]},
   "cetemin-interna": {titulo: "Retiro Académico CETEMIN 4.0", marca: "EnterX × CETEMIN", tipo: "Trabajo", anio: "2025",
     portada: "img/cetemin/cetemin-40.webp",
-    resumen: "Contenido para el equipo interno: convocatoria, checklist y agenda del retiro.",
-    reto: "Enter Tech School trabaja de la mano con CETEMIN. Su equipo académico tenía un retiro de dos días y necesitaba comunicarlo de forma cercana y clara.",
-    hice: ["Apoyé al equipo interno de CETEMIN con grabación y creación de contenido.", "Diseñé la serie del Retiro Académico: convocatoria, checklist de qué llevar, agenda de ambos días y la portada de «CETEMIN 4.0: Estrategia de crecimiento».", "Usé a la mascota de la marca para darle un tono cercano y divertido."],
-    imgs: [["img/cetemin/cetemin-40.webp", "Portada: CETEMIN 4.0"], ["img/cetemin/retiro-1.webp", "Convocatoria al Retiro Académico"], ["img/cetemin/retiro-checklist.webp", "Checklist: qué llevar"], ["img/cetemin/retiro-agenda-1.webp", "Agenda del primer día"], ["img/cetemin/retiro-agenda-2.webp", "Agenda del segundo día"], ["img/cetemin/retiro-academico.webp", "Diseñando en Canva"]]},
+    resumen: "PPT, agenda, recordatorios y contenido para el retiro del equipo académico de CETEMIN.",
+    heroImg: ["img/cetemin/cetemin-40.webp", "Portada del PPT del retiro: CETEMIN 4.0", "ancha"],
+    reto: "Enter Tech School trabaja de la mano con CETEMIN. Su equipo académico tenía un retiro de dos días y lo apoyé con la comunicación y los materiales.",
+    hice: ["Diseñé el PPT del retiro, con la portada «CETEMIN 4.0: Estrategia de crecimiento».", "Avancé con la agenda de ambos días, los recordatorios y el checklist de qué llevar.", "Hice las piezas para el equipo interno.", "Apoyé grabando para Notimin, la sección de noticias interna del equipo académico. <small class=\"hist-nota\">Las grabaciones de Notimin son de uso interno, por eso no se publican aquí.</small>"],
+    lado: {tipo: "foto", imgs: [["img/cetemin/retiro-academico.webp", "Trabajando en las piezas del retiro"]]},
+    imgs: [],
+    secciones: [
+      {tipo: "carrusel", arriba: true, t: "Convocatoria, checklist y agenda", d: "Las piezas y recordatorios para el equipo antes y durante el retiro.", imgs: [["img/cetemin/retiro-1.webp", "Convocatoria al Retiro Académico"], ["img/cetemin/retiro-checklist.webp", "Checklist: qué llevar"], ["img/cetemin/retiro-agenda-1.webp", "Agenda del primer día"], ["img/cetemin/retiro-agenda-2.webp", "Agenda del segundo día"]]},
+      {tipo: "destaca", ey: "Mascota", t: "Un personaje para el equipo", d: "Creé una mascota para darle a la comunicación interna un tono cercano y divertido.", img: "img/cetemin/mascota.webp"}
+    ]},
   "prssa": {titulo: "Contenido para PRSSA USMP", marca: "PRSSA USMP", tipo: "Prácticas", anio: "2020",
     portada: "img/p/prssa/premios-1.webp",
     resumen: "Piezas para comunicar los logros del capítulo de estudiantes de relaciones públicas de la USMP.",
@@ -1147,12 +1156,14 @@ function vistaProyecto(a, k) {
   const mkDeck = (sls, ey, h, txt) => `<div class="deck split"><div class="split-txt"><span class="split-ey">${ey}</span><h3>${h}</h3>${txt ? `<p>${txt}</p>` : ''}<p class="deck-cap">${sls[0][1]}</p><small class="deck-n">1 / ${sls.length}</small>
     <div class="deck-tira" role="tablist">${sls.map(([f, c], i) => `<button role="tab" aria-label="${c}" class="${i ? '' : 'on'}" data-i="${i}"><img loading="lazy" src="${f}" alt=""></button>`).join('')}</div></div><figure class="mw deck-pc"><div class="mw-bar"><i></i><i></i><i></i><b>Presentación</b></div><button class="ap-img" aria-label="Ver presentación en grande"><span class="mk-pant">${sls.map(([f, c], i) => `<img ${i ? 'loading="lazy" ' : ''}src="${f}" alt="${c}" data-cap="${c}" class="${i ? '' : 'on'}">`).join('')}</span></button></figure></div>`;
   const deckHtml = deck ? mkDeck(slides, 'Presentación', (p.deckTxt || [])[0] || 'Recorre la presentación', (p.deckTxt || [])[1]) : '';
-  const secHtml = p.secciones ? `<div class="secs">${p.secciones.map((x, g) => x.tipo === 'deck' ? mkDeck(x.imgs, x.ey || 'Presentación', x.t, x.d)
+  const mkSecs = L => L.length ? `<div class="secs">${L.map((x, g) => x.tipo === 'deck' ? mkDeck(x.imgs, x.ey || 'Presentación', x.t, x.d)
     : x.tipo === 'post' ? `<section class="sec-b"><header class="sec-h"><span>0${g + 1}</span><div><h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}</div></header><div class="split lado post"><div class="post-copy"><span class="split-ey">Copy de la publicación</span>${x.copy.map(c => `<p>${c}</p>`).join('')}</div><div class="lado-vis">${visHtml({...x, tipo: 'tel'})}</div></div></section>`
     : x.tipo === 'scroll' ? `<div class="split"><div class="split-txt"><span class="split-ey">${x.ey}</span><h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}<small>Desliza dentro de la ventana para recorrerla ↕</small>${x.link ? `<a class="web-abrir" href="${x.link}" target="_blank" rel="noopener">Ver la página ↗</a>` : ''}</div><figure class="mw"><div class="mw-bar"><i></i><i></i><i></i><b>${x.bar}</b></div><div class="mw-scroll" tabindex="0"><img loading="lazy" src="${x.img}" alt="${x.t}"></div></figure></div>`
+    : x.tipo === 'destaca' ? `<div class="split destaca"><div class="split-txt"><span class="split-ey">${x.ey}</span><h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}</div><figure class="destaca-img"><img loading="lazy" src="${x.img}" alt="${x.t}"></figure></div>`
     : x.tipo === 'cambio' ? `<section class="sec-b"><header class="sec-h"><span>0${g + 1}</span><div><h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}</div></header><div class="cambio"><figure><div class="cb-c"><img src="${x.antes[0]}" alt="${x.antes[1]}"></div><figcaption>${x.antes[1]}</figcaption></figure><span class="cb-f">→</span>${x.despues.map(([f, c]) => `<figure><div class="cb-c"><img src="${f}" alt="${c}"></div><figcaption>${c}</figcaption></figure>`).join('')}</div></section>`
     : x.tipo === 'web' ? `<div class="split web-sec"><div class="split-txt"><span class="split-ey">${x.ey}</span><h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}<small>Desliza dentro de la ventana para recorrerlo ↕</small><a class="web-abrir" href="${x.src}" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a></div><figure class="mw"><div class="mw-bar"><i></i><i></i><i></i><b>${x.bar || 'Vista previa'}</b></div><div class="mw-web"><iframe loading="lazy" src="${x.src}" title="${x.t}"></iframe></div></figure></div>`
     : `<section class="sec-b"><header class="sec-h"><span>0${g + 1}</span><div><h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}</div>${x.tipo === 'carrusel' ? '<div class="carr-nav"><button aria-label="Anterior">←</button><button aria-label="Siguiente">→</button></div>' : ''}</header><div class="sec-${x.tipo}">${x.imgs.map(([f, c]) => `<figure><button class="sec-zoom" aria-label="${c}"><img loading="lazy" src="${f}" alt="${c}" data-cap="${c}"></button>${x.tipo === 'fila' ? `<figcaption>${c}</figcaption>` : ''}</figure>`).join('')}</div></section>`).join('')}</div>` : '';
+  const secArriba = mkSecs((p.secciones || []).filter(x => x.arriba)), secHtml = mkSecs((p.secciones || []).filter(x => !x.arriba));
   const apoyoHtml = apoyo.length ? `<section class="apoyo-sec"><h3>Proceso y material de apoyo</h3>${deckHtml}<div class="apoyo">${resto.map(([f, c], i) => `<figure class="mk mk-${pista(f)}" data-url="${urlDe(f)}" style="--rz:${((i % 3) - 1) * 1.6}deg"><button class="ap-img" aria-label="${c}"><span class="mk-bar"><i></i><i></i><i></i><b>${urlDe(f)}</b></span><span class="mk-pant"><img loading="lazy" src="${f}" alt="${c}" data-cap="${c}"></span><span class="mk-base"></span></button><figcaption>${c}</figcaption></figure>`).join('')}</div></section>` : '';
   const dos = n > 8, n1 = dos ? Math.ceil(n * 0.42) : n;
   const rnd = i => ((Math.sin(i * 12.9898 + k.length * 7.1) * 43758.5453) % 1 + 1) % 1;
@@ -1169,7 +1180,8 @@ function vistaProyecto(a, k) {
     ${p.libro ? `<section class="libro"><span class="lb-ey">${p.libro.t}</span><div class="lb-esc" tabindex="0" aria-label="${p.libro.t}: usa las flechas para pasar las páginas"><div class="lb-p lb-iz"><img alt=""></div><div class="lb-p lb-de"><img alt=""></div><div class="lb-hoja"><div class="lb-f"><img alt=""></div><div class="lb-b"><img alt=""></div></div></div><div class="lb-ctl"><button class="lb-ant" aria-label="Página anterior">←</button><span class="lb-n"></span><button class="lb-sig" aria-label="Página siguiente">→</button></div></section>` : ''}
     ${p.pantalla ? `<div class="split"><div class="split-txt"><span class="split-ey">${(p.pantallaTxt || [])[0] || 'Vista completa'}</span><h3>${(p.pantallaTxt || [])[1] || p.pantalla[1]}</h3>${(p.pantallaTxt || [])[2] ? `<p>${p.pantallaTxt[2]}</p>` : ''}<small>Desliza dentro de la ventana para recorrerla ↕</small></div><figure class="mw"><div class="mw-bar"><i></i><i></i><i></i><b>${p.pantalla[1]}</b></div><div class="lap-scroll mw-scroll" tabindex="0" aria-label="Vista de ${p.pantalla[1]}: desliza para recorrerla"><img src="${p.pantalla[0]}" alt="Captura completa de ${p.pantalla[1]}"></div></figure></div>` : ''}
     ${p.grupos ? `<div class="desfs">${p.grupos.map(([n, d, ims], g) => `<section class="desf"><header><span class="desf-n">0${g + 1}</span><div><h3>${n}</h3><p>${d}</p></div></header><div class="desf-fotos">${ims.map((f, i) => `<button class="desf-f" style="--r:${[-3, 1.5, 4][i % 3]}deg" aria-label="${n}, foto ${i + 1}"><img loading="lazy" src="${f}" alt="${n}" data-cap="${n}"></button>`).join('')}</div></section>`).join('')}</div>` : ''}
-    ${p.heroImg ? `<figure class="hero-img"><button class="sec-zoom" aria-label="${p.heroImg[1]}"><img src="${p.heroImg[0]}" alt="${p.heroImg[1]}" data-cap="${p.heroImg[1]}"></button></figure>` : ''}
+    ${p.heroImg ? `<figure class="hero-img${p.heroImg[2] ? ' ' + p.heroImg[2] : ''}"><button class="sec-zoom" aria-label="${p.heroImg[1]}"><img src="${p.heroImg[0]}" alt="${p.heroImg[1]}" data-cap="${p.heroImg[1]}"></button></figure>` : ''}
+    ${secArriba}
     ${p.historia ? `<div class="historia">${p.historia.map(([n, h, ps, ims, m]) => `<div class="hist-c${ims.length ? '' : ' solo'}"><div class="hist-t"><span class="hist-n">${n}</span><h3>${h}</h3>${ps.map(x => `<p>${x}</p>`).join('')}</div><div class="hist-i${m ? ' ' + m : ims.length > 1 ? ' dos' : ''}">${ims.map(([f, c]) => `<button class="sec-zoom" aria-label="${c}"><img loading="lazy" src="${f}" alt="${c}" data-cap="${c}"></button>`).join('')}</div></div>`).join('')}</div>${p.cita ? `<p class="hist-cita">“${p.cita}”</p>` : ''}${p.link ? `<p style="text-align:center;margin:18px 0 6px"><a class="btn btn-negro" href="${p.link[0]}" target="_blank" rel="noopener">${p.link[1]} ↗</a></p>` : ''}` : ''}
     ${p.lado ? `<div class="split lado"><div class="ptexto"><dl>${bloques}</dl>${p.cita ? `<blockquote class="cita">“${p.cita}”</blockquote>` : ''}${p.link ? `<a class="btn btn-negro" href="${p.link[0]}" target="_blank" rel="noopener">${p.link[1]} ↗</a>` : ''}</div><div class="lado-vis">${visHtml(p.lado)}</div></div>` : ''}
     ${p.giro ? `<div class="vitrina">${p.giro.map(([fr, es, c, t]) => `<figure class="giro ${t}"><div class="giro-esc" tabindex="0" aria-label="${c}: arrastra para girar"><div class="giro-obj"><img class="cara" src="${fr}" alt="${c}, frente" draggable="false"><img class="cara atras${es ? '' : ' espejo'}" src="${es || fr}" alt="${c}, espalda" draggable="false"></div><i class="giro-sombra"></i></div><figcaption>${c} · arrastra para girar</figcaption></figure>`).join('')}</div>` : ''}
