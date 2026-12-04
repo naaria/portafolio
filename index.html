@@ -754,7 +754,7 @@ const AREAS = [
   {id: "ia", nombre: "IA y automatización", carpeta: "ia", desc: "Sistemas que ordenan el trabajo del equipo.",
     proyectos: ["marketing-hub", "aitana", "benefits", "copiloto"]},
   {id: "interna", nombre: "Comunicación interna y PR", carpeta: "comunicacion_interna", desc: "Manuales, cultura y relación con stakeholders.",
-    proyectos: ["cetemin-beneficios", "cetemin-interna", "alumni-night", "prssa", "kallpa", "inclusiva", "cultura"]}
+    proyectos: ["cetemin-beneficios", "cetemin-interna", "alumni-night", "prssa", "kallpa"]}
 ];
 
 const P = {
@@ -1013,18 +1013,22 @@ const P = {
       {tipo: "carrusel", arriba: true, t: "Convocatoria, checklist y agenda", d: "Las piezas y recordatorios para el equipo antes y durante el retiro.", imgs: [["img/cetemin/retiro-1.webp", "Convocatoria al Retiro Académico"], ["img/cetemin/retiro-checklist.webp", "Checklist: qué llevar"], ["img/cetemin/retiro-agenda-1.webp", "Agenda del primer día"], ["img/cetemin/retiro-agenda-2.webp", "Agenda del segundo día"]]},
       {tipo: "destaca", ey: "Mascota", t: "Un personaje para el equipo", d: "Creé una mascota para darle a la comunicación interna un tono cercano y divertido.", img: "img/cetemin/mascota.webp"}
     ]},
-  "prssa": {titulo: "Contenido para PRSSA USMP", marca: "PRSSA USMP", tipo: "Prácticas", anio: "2020",
+  "prssa": {titulo: "PRSSA USMP: contenido, eventos y comunicación", marca: "PRSSA USMP", tipo: "Prácticas", anio: "2020",
     portada: "img/p/prssa/premios-1.webp",
-    resumen: "Piezas para comunicar los logros del capítulo de estudiantes de relaciones públicas de la USMP.",
-    hice: ["Co-encargada de redes sociales y de Responsabilidad Social del capítulo.", "Lideré el Club de Idiomas.", "Cogestioné las redes y el contenido de un evento virtual de varios días organizado por el capítulo.", "Diseñé y redacté la serie «PRSSA: premios y logros», sobre los Star Chapter Awards 2017 y 2021 que PRSSA National otorgó al capítulo."],
+    resumen: "Redes, un evento virtual y proyectos de comunicación del capítulo de estudiantes de relaciones públicas de la USMP.",
+    hice: ["Co-encargada de redes sociales y de Responsabilidad Social del capítulo.", "Lideré el Club de Idiomas.", "Cogestioné las redes y el contenido de un evento virtual de varios días organizado por el capítulo.", "Diseñé y redacté la serie «PRSSA: premios y logros», sobre los Star Chapter Awards 2017 y 2021 que PRSSA National otorgó al capítulo.", "Con dos compañeros, creé un manual de comunicación inclusiva para Innova Schools.", "Diseñé una presentación de cultura y beneficios para Innova Schools, para atraer talento y fortalecer su imagen como empleador."],
     imgs: [],
-    secciones: [{tipo: "fila", t: "PRSSA: premios y logros", imgs: [["img/p/prssa/premios-1.webp", "PRSSA: premios y logros"], ["img/p/prssa/premios-2.webp", "PRSSA: premios y logros"]]}]},
+    secciones: [
+      {tipo: "fila", t: "PRSSA: premios y logros", imgs: [["img/p/prssa/premios-1.webp", "PRSSA: premios y logros"], ["img/p/prssa/premios-2.webp", "PRSSA: premios y logros"]]},
+      {tipo: "fila", t: "Para Innova Schools", d: "El manual de comunicación inclusiva, hecho con dos compañeros, y la presentación de cultura y beneficios.", imgs: [["img/p/inclusiva/plan.webp", "Manual de comunicación inclusiva"], ["img/p/cultura/lamina-1.webp", "Presentación de cultura y beneficios"]]}
+    ]},
   "kallpa": {titulo: "Boletín de responsabilidad social para Kallpa", marca: "Kallpa Generación", tipo: "Personal", anio: "2023",
     portada: "img/p/kallpa/boletin.webp",
     resumen: "Prueba de redacción y diseño para un proceso de selección.",
     reto: "Contar en una sola pieza cómo el programa social de Kallpa en Chilca ayudó a siete artesanas a crear su propia marca.",
     hice: ["Redacté y diseñé el boletín de noviembre 2023 sobre QORIKILLA, la marca de Manos Chilcanas: su llegada al Boulevard de Asia, la formación de más de 300 horas y el impacto en la comunidad."],
-    imgs: [["img/p/kallpa/boletin.webp", "Boletín informativo"]]},
+    lado: {tipo: "foto", imgs: [["img/p/kallpa/boletin.webp", "Boletín informativo"]]},
+    imgs: []},
   "inclusiva": {titulo: "Manual de comunicación inclusiva", marca: "Innova Schools · FIRMA PR", tipo: "Prácticas preprofesionales", anio: "2020",
     portada: "img/p/inclusiva/plan.webp",
     resumen: "Guía para adoptar un lenguaje respetuoso y equitativo.",
