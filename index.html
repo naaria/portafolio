@@ -1365,10 +1365,10 @@ document.addEventListener('keydown', e => {
 
 (() => {
   const pop = document.getElementById('oreoPop'), mood = document.querySelector('.mood');
-  if (!pop || !mood || sessionStorage.getItem('oreoVisto')) return;
+  if (!pop || !mood) return;
   const cerrar = () => { pop.classList.remove('on'); setTimeout(() => pop.hidden = true, 400); };
   pop.querySelector('.oreo-x').onclick = cerrar; pop.querySelector('.oreo-no').onclick = cerrar;
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); sessionStorage.setItem('oreoVisto', '1'); setTimeout(() => { pop.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => pop.classList.add('on'))); }, 700); } }, {threshold: .35});
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(() => { pop.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => pop.classList.add('on'))); }, 600); } }, {threshold: .2});
   io.observe(mood);
 })();
 </script>
