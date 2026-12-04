@@ -78,7 +78,7 @@ section{padding-top:110px;padding-bottom:20px}
 .p-i1{left:5%;top:13%}.p-i2{left:19%;top:6%}.p-i3{right:20%;top:6%}.p-i4{right:5%;top:14%}
 .p-i5{right:21%;top:56%}.p-i6{left:19%;top:60%}.p-i7{left:29%;bottom:6%}.p-i8{right:5%;bottom:8%}
 .f-oreo{left:5%;top:38%}.f-web{right:5%;top:37%}.f-21k{right:29%;bottom:5%}
-.foto img{width:var(--w,100px);aspect-ratio:4/5;object-fit:cover;border:4px solid #fff;border-radius:3px;box-shadow:0 12px 24px rgba(0,0,0,.12)}
+.icono.foto img{width:var(--w,100px);aspect-ratio:4/5;object-fit:cover;border:4px solid #fff;border-radius:3px;box-shadow:0 12px 24px rgba(0,0,0,.12)}
 .esparcidos{transition:opacity .2s}
 
 /* ===== Quién soy ===== */
@@ -268,10 +268,10 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   .panel{grid-template-columns:1fr}
   .p-i2,.p-i3,.p-i5,.p-i7,.p-i8{display:none}
   .p-i1{left:5%;top:auto;bottom:20%}.p-i4{right:5%;top:auto;bottom:20%}.p-i6{display:none}
-  .f-21k{display:none}.f-oreo{left:4%;top:9%}.f-web{right:4%;top:9%}.foto img{width:72px!important}
-  .p-nombre{top:31%;font-size:clamp(2.2rem,10vw,3.4rem)}
-  .p-folder{top:37.5%}
-  .p-label{top:calc(37.5% + 230px/1.3 + 10px)}
+  .f-21k{display:none}.f-oreo{left:4%;top:9%}.f-web{right:4%;top:9%}.icono.foto img{width:72px!important}
+  .p-nombre{top:24%;font-size:clamp(2.2rem,10vw,3.4rem)}
+  .p-folder{top:42%}
+  .p-label{top:calc(42% + 230px/1.3 + 10px)}
   .mesa{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:40px 20px;padding:30px 20px}
   .mesa-centro{position:static;transform:none;grid-column:1/-1;width:100%}
   .obj{position:relative!important;inset:auto!important;width:min(var(--w),80%)!important;justify-self:center}
@@ -702,6 +702,19 @@ b,strong,h1,h2,h3,dt,th{font-weight:600}
 .portada .app svg[aria-label="Canva"] path{fill:#fff}
 .portada .app{border-radius:22.5%;position:relative;overflow:hidden}
 .portada .app::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 45%)}
+
+/* --- Ajustes móvil --- */
+body{overflow-x:clip}
+@media (hover:none){.tip{display:none}}
+@media (max-width:980px){.tool:nth-of-type(3n) .tip{left:auto;right:0;transform:translate(0,6px)}.tool:nth-of-type(3n) .tip::after{left:auto;right:24px}.tool:nth-of-type(3n+1) .tip{left:0;transform:translate(0,6px)}.tool:nth-of-type(3n+1) .tip::after{left:24px}}
+@media (max-width:600px){
+  .oreo-pop{left:12px;right:12px;bottom:12px;width:auto;gap:12px;padding:12px;border-radius:18px}
+  .oreo-pop img{width:64px;height:64px;border-radius:12px}
+  .oreo-pop b{font-size:.92rem;margin-bottom:2px}.oreo-pop p{font-size:.8rem;line-height:1.4;margin-bottom:8px}
+  .mood-t:not(:nth-child(3n+1)) figcaption span{display:none}
+  .feed .sec-zoom.pop{transform:translate(6px,-6px)}
+  .feeds{gap:48px;padding-bottom:0}.feed-col:nth-child(2){margin-top:0;margin-bottom:0}
+}
 </style>
 </head>
 <body>
