@@ -556,7 +556,7 @@ b,strong,h1,h2,h3,dt,th{font-weight:600}
 .post-imgs:has(>:nth-child(5)){grid-template-columns:repeat(5,1fr)}
 @media (max-width:760px){.post-imgs,.post-imgs:has(>:nth-child(5)){grid-template-columns:1fr 1fr}.post-imgs>:first-child:nth-last-child(5){grid-column:span 2}}
 .destaca-img{margin:0;text-align:center}
-.destaca-img.foto img{max-height:440px;border-radius:20px;filter:none;box-shadow:0 30px 50px -30px rgba(20,30,60,.5);transform:rotate(-2deg)}
+.destaca-img.foto img{width:min(340px,100%);height:auto;max-height:440px;object-fit:cover;border-radius:20px;filter:none;box-shadow:0 30px 50px -30px rgba(20,30,60,.5);transform:rotate(-2deg)}
 .destaca-img.fondo{position:relative;padding:34px 26px 0;border-radius:28px;background:radial-gradient(circle at 50% 38%,#fff6c9 0,#ffd84d 38%,#f2b705 100%);overflow:hidden;box-shadow:0 30px 50px -32px rgba(20,30,60,.45)}
 .destaca-img.fondo::before{content:"";position:absolute;left:50%;bottom:-38%;width:120%;height:60%;transform:translateX(-50%);border-radius:50%;background:#0b2a5b;opacity:.92}
 .destaca-img.fondo img{position:relative;display:block;margin:0 auto;max-height:420px;width:auto;max-width:100%;filter:drop-shadow(0 16px 18px rgba(0,0,0,.28))}
