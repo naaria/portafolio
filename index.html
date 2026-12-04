@@ -457,6 +457,31 @@ b,strong,h1,h2,h3,dt,th{font-weight:600}
 .sec-h h3{font-size:clamp(1.25rem,2.2vw,1.7rem);letter-spacing:-.02em;margin:0 0 6px}
 .sec-h p{color:var(--gris);margin:0;line-height:1.5;max-width:60ch}
 .sec-b figure{margin:0}
+.sec-carrusel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 22px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.sec-carrusel figure{flex:0 0 auto;margin:0;scroll-snap-align:start}
+.sec-carrusel .sec-zoom img{width:auto;height:clamp(240px,34vw,380px)}
+.carr-nav{display:flex;gap:8px;margin-left:auto;align-self:flex-end}
+.carr-nav button,.sld-ctl button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(0,0,0,.14);background:#fff;cursor:pointer;font-size:.95rem}
+.cambio{display:grid;grid-template-columns:1fr auto 1fr 1fr;gap:18px;align-items:start}
+.cambio figure{margin:0}
+.cambio .cb-c{aspect-ratio:1;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 24px 46px -28px rgba(20,30,60,.4),0 0 0 1px rgba(0,0,0,.05);overflow:hidden}
+.cambio .cb-c img{width:72%;height:72%;object-fit:contain}
+.cambio figcaption{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin-top:10px}
+.cambio .cb-f{align-self:center;font-size:1.6rem;color:var(--acento);margin-top:-24px}
+@media (max-width:760px){.cambio{grid-template-columns:1fr 1fr}.cambio .cb-f{display:none}}
+.lado{align-items:start;margin-top:22px}
+.lado-vis{position:sticky;top:20px}
+.sld{position:relative;overflow:hidden}
+.sld img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s;cursor:zoom-in}
+.sld img.on{opacity:1}
+.tel{width:min(290px,78%);margin:0 auto;aspect-ratio:9/18.5;border-radius:44px;background:#121214;padding:11px;box-shadow:0 40px 60px -30px rgba(20,30,60,.55),inset 0 0 0 2px #2a2a2e;position:relative}
+.tel::before{content:"";position:absolute;top:20px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#121214;z-index:2}
+.tel .sld{height:100%;border-radius:34px;background:#fff}
+.mw .sld{aspect-ratio:var(--ar,1);background:#f4f4f6}
+.lado-foto{margin:0}
+.lado-foto img{display:block;width:100%;border-radius:18px;box-shadow:0 30px 50px -30px rgba(20,30,60,.5);cursor:zoom-in}
+.sld-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;font-size:.82rem;color:var(--gris)}
+.sld-cap{min-width:150px;text-align:center}
 .sec-zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .sec-zoom img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 24px 46px -26px rgba(20,30,60,.4);transition:transform .3s}
 .sec-zoom:hover img{transform:translateY(-3px)}
@@ -667,7 +692,7 @@ b,strong,h1,h2,h3,dt,th{font-weight:600}
 <script>
 const AREAS = [
   {id: "marca", nombre: "Marca y diseño", carpeta: "marca_y_diseño", desc: "Identidad visual, rebranding, merch y materiales editoriales.",
-    proyectos: ["enterx", "cetemin", "alexander", "begonia", "move", "enter-merch", "catering", "identidades"]},
+    proyectos: ["enterx", "cetemin", "alexander", "begonia", "move", "enter-merch", "catering"]},
   {id: "contenido", nombre: "Contenido y redes", carpeta: "contenido_y_redes", desc: "Estrategia, piezas y copys para redes sociales.",
     proyectos: ["enter-redes", "enterx-redes", "ads", "podcast", "cetemin-training", "direccion", "alexander-contenido", "badiane", "oslo", "moda"]},
   {id: "eventos", nombre: "Eventos y comunidad", carpeta: "eventos", desc: "Ferias, workshops y espacios para la comunidad.",
@@ -706,13 +731,18 @@ const P = {
     res: "Seis workbooks de 10 sesiones listos para imprimir, con un sistema de diseño reutilizable para nuevas carreras.",
     imgs: []},
   "alexander": {titulo: "Rebranding de Alexander Construye", marca: "Alexander Construye", tipo: "Freelance", anio: "2024",
-    portada: "img/alexander/rebranding.webp?v=2",
+    portada: "img/p/alexander/perfil.webp",
     resumen: "Nueva identidad, manual de marca y presencia digital para una inmobiliaria con 18 años de historia.",
     reto: "Renovar la imagen de una inmobiliaria de Surquillo con más de 219 unidades entregadas, sin perder el símbolo de los edificios que el cliente quería conservar.",
     hice: ["Rediseñé el logo en tres formatos (vertical, horizontal e ícono): edificios rectos que transmiten solidez y curvas en los extremos que lo hacen más cercano.", "Definí la paleta (azul, celeste y verde), la tipografía (Intro Rust y Montserrat), el tono de voz y los mensajes clave: «Tu depa propio, a un paso» y «Cerca de ti, cerca de todo».", "Escribí el manual de identidad corporativa, se lo presenté al cliente y apliqué la marca a la web, Instagram, Facebook, LinkedIn y merch.", "Lancé la nueva identidad en redes con la campaña «¡Nos hemos renovado!» y contenido para Residencial Alexander IV."],
-    imgs: [["img/p/alexander/logo.webp", "Logo principal a color"], ["img/p/alexander/icono.webp", "Ícono AC"], ["img/p/alexander/digital-1.webp", "Web"], ["img/p/alexander/digital-2.webp", "Instagram"], ["img/p/alexander/digital-4.webp", "LinkedIn"], ["img/p/alexander/merch-1.webp", "Aplicación de marca"], ["img/p/alexander/merch-2.webp", "Aplicación de marca"], ["img/p/alexander/merch-3.webp", "Aplicación de marca"], ["img/p/alexander/merch-4.webp", "Aplicación de marca"], ["img/p/alexander/papeleria.webp", "Papelería"], ["img/p/alexander/manual.webp", "Manual de identidad"], ["img/p/alexander/presentacion.webp", "Presentando el rebranding al cliente por Meet"], ["img/p/alexander/perfil.webp", "Foto de perfil con el nuevo logo"]]},
+    imgs: [],
+    secciones: [
+      {tipo: "cambio", t: "Del logo anterior al nuevo", d: "El nuevo ícono AC y, a pedido del cliente, un segundo logo que conserva los dos edificios. La marca juega con ambos.", antes: ["img/p/alexander/logo-antes.webp", "Logo anterior"], despues: [["img/p/alexander/icono.webp", "Ícono AC"], ["img/p/alexander/logo.webp", "Logo con los edificios"]]},
+      {tipo: "carrusel", t: "Merch", d: "Botella, póster, taza y sobre con sticker.", imgs: [["img/p/alexander/merch-4.webp", "Botella"], ["img/p/alexander/merch-3.webp", "Póster"], ["img/p/alexander/merch-2.webp", "Taza"], ["img/p/alexander/merch-1.webp", "Sobre con sticker"]]},
+      {tipo: "carrusel", t: "Otros servicios: web y redes", d: "Actualicé la página web y las redes sociales con la nueva identidad.", imgs: [["img/p/alexander/digital-1.webp", "Página web"], ["img/p/alexander/digital-3.webp", "Página web"], ["img/p/alexander/digital-2.webp", "Redes sociales"], ["img/p/alexander/digital-4.webp", "Redes sociales"]]}
+    ]},
   "begonia": {titulo: "Bégonia: una marca de moda inclusiva", marca: "Chio Lecca Fashion School · marca ficticia", tipo: "Académico", anio: "2024",
-    portada: "img/p/begonia/logo.webp",
+    portada: "img/cards/begonia.webp",
     resumen: "Branding y plan de marketing para lanzar una marca de vestidos y su colección Aurora.",
     reto: "Crear desde cero una marca de moda que redefina la belleza femenina sin cánones impuestos, y planificar el lanzamiento de su primera colección. Proyecto de la especialización en Marketing y Comunicación de Moda.",
     hice: ["Identidad de marca: logo, paleta, packaging «Be yourself» y etiqueta.", "Buyer persona (Isabella, 25 años) y colección Aurora: cuatro vestidos con boceto y referencia.", "Storytelling «Es hoy, es ahora. Siéntete como quieras ser» y campaña visual para Instagram, TikTok, web y WhatsApp.", "Objetivos (posicionarse como marca inclusiva, ventas de la colección Aurora y crecimiento de comunidad), calendario de producción y cuadro de costos y rentabilidad."],
@@ -735,24 +765,28 @@ const P = {
     hice: ["Lideré la estrategia de contenido orgánico y la gestión de la comunidad.", "Un sistema visual para los bootcamps: misma estructura y un color por programa, para comparar de un vistazo.", "Contenido educativo como gancho: recursos gratuitos antes de cualquier invitación a conversar.", "Humanizar la marca: personas del equipo frente a cámara, nostalgia y situaciones con las que el público se identifica.", "Creé ai.tana para ordenar la producción mensual de contenido."],
     res: "El mayor engagement entre bootcamps y escuelas de tecnología, según el benchmark de competencia que realicé, y un flujo constante de leads orgánicos.",
     link: ["https://www.instagram.com/entertechschool/", "Ver en Instagram"],
-    imgs: [["img/p/podcast/grabacion.webp", "Grabando contenido con el equipo"], ["img/enter/logo-portada.webp", "Logo de Enter Tech School"], ["img/enter/reel-error-tech.webp", "Reel: El error que cometen todos al aprender tech"], ["img/enter/programas.webp", "Nuestros programas"], ["img/enter/fullstack.webp", "Bootcamp Fullstack Developer"], ["img/enter/ciberseguridad.webp", "Bootcamp Ciberseguridad"], ["img/enter/data-analytics.webp", "Bootcamp Data Analytics"], ["img/enter/herramientas-ia.webp", "6 herramientas de IA"], ["img/enter/google-ia.webp", "Google tiene IA gratis"], ["img/enter/ia-en-serio.webp", "¿Quieres aplicar IA en serio?"], ["img/enter/mujeres-enter.webp", "Las mujeres detrás de Enter"], ["img/enter/tu-vs-2026.webp", "Tú vs tu versión tech 2026"], ["img/enter/cada-anio.webp", "Cada año es lo mismo"], ["img/enter/mensaje-para-ti.webp", "Tenemos un mensaje para ti"], ["img/enter/metodologia.webp", "Metodología"], ["img/enter/ruta-aprendizaje.webp", "Ruta de aprendizaje"], ["img/enter/enters-benefits.webp", "Enters Benefits"], ["img/enter/proyectos-reales.webp", "Proyectos reales"]]},
+    imgs: [],
+    lado: {tipo: "tel", imgs: [["img/enter/reel-error-tech.webp", "Reel: El error que cometen todos al aprender tech"], ["img/enter/programas.webp", "Nuestros programas"], ["img/enter/fullstack.webp", "Bootcamp Fullstack Developer"], ["img/enter/ciberseguridad.webp", "Bootcamp Ciberseguridad"], ["img/enter/data-analytics.webp", "Bootcamp Data Analytics"], ["img/enter/herramientas-ia.webp", "6 herramientas de IA"], ["img/enter/google-ia.webp", "Google tiene IA gratis"], ["img/enter/ia-en-serio.webp", "¿Quieres aplicar IA en serio?"], ["img/enter/mujeres-enter.webp", "Las mujeres detrás de Enter"], ["img/enter/tu-vs-2026.webp", "Tú vs tu versión tech 2026"], ["img/enter/cada-anio.webp", "Cada año es lo mismo"], ["img/enter/mensaje-para-ti.webp", "Tenemos un mensaje para ti"], ["img/enter/metodologia.webp", "Metodología"], ["img/enter/ruta-aprendizaje.webp", "Ruta de aprendizaje"], ["img/enter/enters-benefits.webp", "Enters Benefits"], ["img/enter/proyectos-reales.webp", "Proyectos reales"]]},
+    secciones: [{tipo: "img", t: "Detrás de cámara", d: "Grabando contenido con el equipo.", imgs: [["img/p/podcast/grabacion.webp", "Grabando contenido con el equipo"]]}]},
   "enterx-redes": {titulo: "Redes de EnterX: explicar IA a gerentes", marca: "EnterX", tipo: "Trabajo", anio: "2026",
-    portada: "img/enterx/harness.webp",
+    portada: "img/enterx/logo-portada.webp",
     resumen: "Contenido sobrio y didáctico para líderes de empresa.",
     reto: "Hablarle a líderes de empresa sobre conceptos técnicos sin perderlos, y anunciar productos nuevos generando expectativa.",
-    hice: ["Analogías simples (cerebro + cuerpo) y diagramas limpios, con una estética más cercana a una consultora que a una escuela.", "La carpeta como recurso narrativo: primero se insinúa lo que viene y después se «abre» para mostrar el producto o el evento."],
+    hice: ["Analogías simples (cerebro + cuerpo) y diagramas limpios, con una estética más cercana a una consultora que a una escuela.", "La carpeta como recurso narrativo: primero se insinúa lo que viene y después se «abre» para mostrar el producto o el evento.", "Produje reels, carruseles y posts."],
     link: ["https://www.instagram.com/enterx.pe/", "Ver en Instagram"],
-    imgs: [["img/enterx/harness.webp", "Lo que cambia es el harness"], ["img/enterx/analogia.webp", "La analogía"], ["img/enterx/antes-de-invertir.webp", "Antes de invertir más en IA"], ["img/enterx/una-pregunta.webp", "Una pregunta simple"], ["img/enterx/que-viene.webp", "¿Qué se viene en EnterX?"], ["img/enterx/nuevo-producto.webp", "Nuevo producto: Workshop in Company"], ["img/enterx/pbf-hoy.webp", "¡Es hoy! Perú Business Fest"]]},
+    imgs: [],
+    lado: {tipo: "tel", imgs: [["img/enterx/harness.webp", "Lo que cambia es el harness"], ["img/enterx/analogia.webp", "La analogía"], ["img/enterx/antes-de-invertir.webp", "Antes de invertir más en IA"], ["img/enterx/una-pregunta.webp", "Una pregunta simple"], ["img/enterx/que-viene.webp", "¿Qué se viene en EnterX?"], ["img/enterx/nuevo-producto.webp", "Nuevo producto: Workshop in Company"], ["img/enterx/pbf-hoy.webp", "¡Es hoy! Perú Business Fest"]]}},
   "podcast": {titulo: "Podcast «Detrás del Código»", marca: "Enter Tech School", tipo: "Trabajo", anio: "2025",
     portada: "img/p/podcast/portada.webp",
     resumen: "El podcast de Enter Tech School, disponible en YouTube y Spotify.",
-    hice: ["Apoyé la producción del podcast con el equipo.", "Diseñé la pieza de lanzamiento de la temporada 2025."],
-    imgs: [["img/p/podcast/portada.webp", "Detrás del Código · temporada 2025"]]},
+    hice: ["Apoyé la convocatoria de los invitados a entrevistar, el set y la grabación.", "Me encargué de la comunicación: lo difundimos en la comunidad y lo publicamos en YouTube, Spotify y redes sociales.", "Diseñé la pieza de lanzamiento de la temporada 2025."],
+    imgs: [],
+    lado: {tipo: "foto", imgs: [["img/p/podcast/portada.webp", "Detrás del Código · temporada 2025"]]}},
   "direccion": {titulo: "Contenido para Dirección Estratégica", marca: "Dirección Estratégica", tipo: "Prácticas", anio: "2024",
     portada: "img/p/direccion/logo.webp",
-    resumen: "Contenido para redes, copys y email marketing para una consultora de talento.",
-    hice: ["Posts y copys para Instagram y LinkedIn con una voz cercana para líderes y profesionales.", "Campañas de email marketing en Mailchimp, como la de INPLACEMENT."],
-    imgs: [["img/p/direccion/logo.webp", "Logo"], ["img/p/direccion/instagram.webp", "El feed en Instagram"], ["img/p/direccion/soluciones.webp", "Post para Instagram"], ["img/p/direccion/emociones.webp", "Post para Instagram"], ["img/p/direccion/curriculums.webp", "Post para Instagram"], ["img/p/direccion/equipo.webp", "Post para Instagram"], ["img/p/direccion/convicciones.webp", "Post para Instagram"], ["img/p/direccion/gerencia.webp", "Post para Instagram"], ["img/p/direccion/palabras.webp", "Post para Instagram"], ["img/p/direccion/creatividad.webp", "Post para Instagram"], ["img/p/direccion/pronto.webp", "Post para Instagram"], ["img/p/direccion/mailing.webp", "Email marketing en Mailchimp"]]},
+    resumen: "Rediseño de redes, contenido y email marketing para una consultora de talento.",
+    hice: ["Rediseñé las redes sociales de la consultora y mejoré su contenido.", "Posts y copys para Instagram y LinkedIn con una voz cercana para líderes y profesionales.", "Gestioné la cuenta personal del CEO.", "Campañas de email marketing en Mailchimp, como la de INPLACEMENT."],
+    imgs: [["img/p/direccion/logo.webp", "Logo"], ["img/p/direccion/soluciones.webp", "Post para Instagram"], ["img/p/direccion/emociones.webp", "Post para Instagram"], ["img/p/direccion/curriculums.webp", "Post para Instagram"], ["img/p/direccion/equipo.webp", "Post para Instagram"], ["img/p/direccion/convicciones.webp", "Post para Instagram"], ["img/p/direccion/gerencia.webp", "Post para Instagram"], ["img/p/direccion/palabras.webp", "Post para Instagram"], ["img/p/direccion/creatividad.webp", "Post para Instagram"], ["img/p/direccion/pronto.webp", "Post para Instagram"]]},
   "alexander-contenido": {titulo: "Contenido para Alexander Construye", marca: "Alexander Construye", tipo: "Freelance", anio: "2024",
     portada: "img/p/alexander-contenido/renovado.webp",
     resumen: "Posts, copys y carruseles para vender Residencial Alexander IV.",
@@ -771,9 +805,10 @@ const P = {
   "cetemin-training": {titulo: "Lanzamiento de CETEMIN Training", marca: "CETEMIN Training", tipo: "Trabajo", anio: "2026",
     portada: "img/cetemin/training-lanzamiento.webp",
     resumen: "Contenido para redes y anuncios de la nueva submarca de CETEMIN.",
-    reto: "CETEMIN lanzaba CETEMIN Training, una submarca para formar a quienes lideran la operación minera, y necesitaba contenido para presentarla en redes y en anuncios.",
-    hice: ["Apoyé con contenido para redes sociales y ads de la submarca.", "Piezas de lanzamiento («CETEMIN Training ya está aquí») y de su primer programa, el diplomado en Cierre de Minas y Rehabilitación Minera."],
-    imgs: [["img/cetemin/training-lanzamiento.webp", "Lanzamiento de la submarca"], ["img/cetemin/training-programa.webp", "Primer programa"], ["img/cetemin/training-diplomado.webp", "Anuncio del diplomado"], ["img/cetemin/training-inicio.webp", "Nuevo inicio"]]},
+    reto: "CETEMIN Training nació como submarca para formar a quienes lideran la operación minera. Lideré el diseño de las piezas de su lanzamiento, antes de que CETEMIN la adoptara por completo.",
+    hice: ["Apoyé con el contenido para redes sociales y ads de la submarca.", "Piezas de lanzamiento («CETEMIN Training ya está aquí») y de su primer programa, el diplomado en Cierre de Minas y Rehabilitación Minera."],
+    imgs: [],
+    secciones: [{tipo: "carrusel", t: "Piezas de lanzamiento", imgs: [["img/cetemin/training-lanzamiento.webp", "Lanzamiento de la submarca"], ["img/cetemin/training-programa.webp", "Primer programa"], ["img/cetemin/training-diplomado.webp", "Anuncio del diplomado"], ["img/cetemin/training-inicio.webp", "Nuevo inicio"]]}]},
   "moda": {titulo: "Contenido sobre marketing y moda", marca: "LinkedIn", tipo: "Personal", anio: "2024",
     portada: "img/p/moda/taylor-46.webp",
     resumen: "Publicaciones propias que cruzan moda, branding y marketing.",
@@ -789,11 +824,12 @@ const P = {
     imgs: [["img/portada/ariana-pbf.webp", "En el Perú Business Fest 2026"], ["img/casos/pbf-concepto.webp", "Guía de concepto"], ["img/casos/pbf-stand.webp", "Concepto del stand"], ["img/casos/pbf-stand-real.webp", "El stand en la feria"], ["img/casos/pbf-entrevista.webp", "Entrevista en el stand"], ["img/casos/pbf-post.webp", "Anuncio de la participación"], ["img/enterx/pbf-hoy.webp", "Post del día de la feria"]]},
   "ads": {titulo: "Meta Ads para el workshop «IA para Líderes»", marca: "EnterX", tipo: "Trabajo", destaque: "Pauta pagada", anio: "2026",
     portada: "img/enterx/nuevo-producto.webp",
-    resumen: "Campañas de pauta que llenaron tres ediciones del workshop abierto y midieron qué funcionaba.",
+    resumen: "Campañas de pauta que llenaron todas las ediciones del workshop abierto y midieron qué funcionaba.",
     reto: "Conseguir participantes para un workshop pagado dirigido a líderes de empresa, con un presupuesto pequeño y sin prueba social al inicio.",
     hice: ["Planifiqué y gestioné las campañas de Meta Ads: objetivos, audiencias y anuncios entre piezas gráficas y reels.", "Medí cada edición: inversión, registros, costo por contacto, de dónde vino cada participante y qué creativo ganaba.", "Usé las fotos y testimonios de la primera edición como prueba social en las siguientes campañas.", "Propuse pasar de campañas mensuales a una campaña continua para que Meta acumule aprendizaje."],
-    res: "Meta Ads se volvió el principal canal de inscripción del workshop, y la campaña continua dejó un método para lanzar las siguientes ediciones.",
-    imgs: [["img/enterx/nuevo-producto.webp", "Anuncio del workshop"], ["img/casos/workshop-foto2.webp", "Fotos de la edición usadas como prueba social"], ["img/p/ads/am-113.webp", "Anuncio estático en Ads Manager"], ["img/p/ads/am-114.webp", "Reel con el instructor"], ["img/p/ads/am-115.webp", "Reel de la sesión presencial"], ["img/p/ads/am-116.webp", "Reel con testimonio"]]},
+    res: "La campaña nos permitió crecer como empresa: generar ingresos y reconocimiento de marca. Cuando nos lanzamos nadie nos conocía; con ads, contenido orgánico y otras estrategias logramos posicionarnos en el mercado, y el workshop, que es pagado, cerró todos sus cupos en cada edición.",
+    imgs: [],
+    lado: {tipo: "mw", bar: "Ads Manager", imgs: [["img/p/ads/am-113.webp", "Anuncio estático"], ["img/p/ads/am-114.webp", "Reel con el instructor"], ["img/p/ads/am-115.webp", "Reel de la sesión presencial"], ["img/p/ads/am-116.webp", "Reel con testimonio"]]}},
   "workshop": {titulo: "Workshop «IA para Líderes»: de la idea al evento", marca: "EnterX", tipo: "Trabajo", anio: "2026",
     portada: "img/casos/workshop-foto2.webp", pos: "center 35%",
     resumen: "Idea del producto, comunicación y experiencia del participante.",
@@ -839,7 +875,7 @@ const P = {
     pantalla: ["img/p/landing/enterx.webp", "enterx.pe"],
     imgs: []},
   "move": {titulo: "MOVE: marca y landing de una app de nutrición", marca: "MOVE", tipo: "Académico", anio: "2026",
-    portada: "img/p/move/m-logo.webp",
+    portada: "img/cards/move.webp",
     resumen: "Identidad y landing para una app de nutrición, actividad y progreso.",
     hice: ["Identidad de marca: logo, ícono de la app, paleta (naranja, lila y crema) y moodboard con frases como «Ideas in motion» y «Movement builds what’s next».", "Aplicaciones: app, tarjeta y tote bag.", "Concepto, copy y diseño de la landing.", "Páginas de inicio, precios, testimonios, preguntas frecuentes y compra."],
     link: ["https://naaria.github.io/move.pe/", "Ver la landing"],
@@ -847,7 +883,7 @@ const P = {
     pantalla: ["img/p/landing/move.webp", "naaria.github.io/move.pe"],
     imgs: [["img/p/move/m-logo.webp", "Movement builds what’s next"], ["img/p/move/m-energy.webp", "Energy, focus, progress, move"], ["img/p/move/m-app.webp", "Ícono en el celular"], ["img/p/move/m-paleta.webp", "Paleta de color"], ["img/p/move/m-letra.webp", "La m como elemento gráfico"], ["img/p/move/m-negro.webp", "Logo en negro"], ["img/p/move/m-ideas.webp", "Ideas in motion"], ["img/p/move/m-tarjeta.webp", "Tarjeta"], ["img/p/move/m-progress.webp", "Progress looks good on you"], ["img/p/move/m-tote.webp", "Tote bag"], ["img/p/move/m-people.webp", "Same people, a brighter next step"], ["img/p/move/logo.webp", "Logo"], ["img/p/move/icono.webp", "Ícono de la app"]]},
   "enter-merch": {titulo: "Merch para egresados de Enter", marca: "Enter Tech School", tipo: "Trabajo", anio: "2026",
-    portada: "img/p/enter-merch/poleron.webp",
+    portada: "img/cards/enter-merch.webp",
     resumen: "Recuerdos para la comunidad de egresados.",
     hice: ["Diseñé el polerón Alumni.", "Copa grabada con el logo de egresados para la ceremonia de graduación."],
     giro: [["img/p/enter-merch/poleron-frente.png", "img/p/enter-merch/poleron-espalda.png", "Polerón Alumni", "claro"], ["img/p/enter-merch/copa.png?v=2", "", "Copa grabada", "oscuro"]],
@@ -1055,8 +1091,9 @@ function vistaProyecto(a, k) {
     <div class="deck-tira" role="tablist">${sls.map(([f, c], i) => `<button role="tab" aria-label="${c}" class="${i ? '' : 'on'}" data-i="${i}"><img loading="lazy" src="${f}" alt=""></button>`).join('')}</div></div><figure class="mw deck-pc"><div class="mw-bar"><i></i><i></i><i></i><b>Presentación</b></div><button class="ap-img" aria-label="Ver presentación en grande"><span class="mk-pant">${sls.map(([f, c], i) => `<img ${i ? 'loading="lazy" ' : ''}src="${f}" alt="${c}" data-cap="${c}" class="${i ? '' : 'on'}">`).join('')}</span></button></figure></div>`;
   const deckHtml = deck ? mkDeck(slides, 'Presentación', (p.deckTxt || [])[0] || 'Recorre la presentación', (p.deckTxt || [])[1]) : '';
   const secHtml = p.secciones ? `<div class="secs">${p.secciones.map((x, g) => x.tipo === 'deck' ? mkDeck(x.imgs, x.ey || 'Presentación', x.t, x.d)
+    : x.tipo === 'cambio' ? `<section class="sec-b"><header class="sec-h"><span>0${g + 1}</span><div><h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}</div></header><div class="cambio"><figure><div class="cb-c"><img src="${x.antes[0]}" alt="${x.antes[1]}"></div><figcaption>${x.antes[1]}</figcaption></figure><span class="cb-f">→</span>${x.despues.map(([f, c]) => `<figure><div class="cb-c"><img src="${f}" alt="${c}"></div><figcaption>${c}</figcaption></figure>`).join('')}</div></section>`
     : x.tipo === 'web' ? `<div class="split web-sec"><div class="split-txt"><span class="split-ey">${x.ey}</span><h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}<small>Desliza dentro de la ventana para recorrerlo ↕</small><a class="web-abrir" href="${x.src}" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a></div><figure class="mw"><div class="mw-bar"><i></i><i></i><i></i><b>${x.bar || 'Vista previa'}</b></div><div class="mw-web"><iframe loading="lazy" src="${x.src}" title="${x.t}"></iframe></div></figure></div>`
-    : `<section class="sec-b"><header class="sec-h"><span>0${g + 1}</span><div><h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}</div></header><div class="sec-${x.tipo}">${x.imgs.map(([f, c]) => `<figure><button class="sec-zoom" aria-label="${c}"><img loading="lazy" src="${f}" alt="${c}" data-cap="${c}"></button>${x.tipo === 'fila' ? `<figcaption>${c}</figcaption>` : ''}</figure>`).join('')}</div></section>`).join('')}</div>` : '';
+    : `<section class="sec-b"><header class="sec-h"><span>0${g + 1}</span><div><h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}</div>${x.tipo === 'carrusel' ? '<div class="carr-nav"><button aria-label="Anterior">←</button><button aria-label="Siguiente">→</button></div>' : ''}</header><div class="sec-${x.tipo}">${x.imgs.map(([f, c]) => `<figure><button class="sec-zoom" aria-label="${c}"><img loading="lazy" src="${f}" alt="${c}" data-cap="${c}"></button>${x.tipo === 'fila' ? `<figcaption>${c}</figcaption>` : ''}</figure>`).join('')}</div></section>`).join('')}</div>` : '';
   const apoyoHtml = apoyo.length ? `<section class="apoyo-sec"><h3>Proceso y material de apoyo</h3>${deckHtml}<div class="apoyo">${resto.map(([f, c], i) => `<figure class="mk mk-${pista(f)}" data-url="${urlDe(f)}" style="--rz:${((i % 3) - 1) * 1.6}deg"><button class="ap-img" aria-label="${c}"><span class="mk-bar"><i></i><i></i><i></i><b>${urlDe(f)}</b></span><span class="mk-pant"><img loading="lazy" src="${f}" alt="${c}" data-cap="${c}"></span><span class="mk-base"></span></button><figcaption>${c}</figcaption></figure>`).join('')}</div></section>` : '';
   const dos = n > 8, n1 = dos ? Math.ceil(n * 0.42) : n;
   const rnd = i => ((Math.sin(i * 12.9898 + k.length * 7.1) * 43758.5453) % 1 + 1) % 1;
@@ -1073,13 +1110,11 @@ function vistaProyecto(a, k) {
     ${p.libro ? `<section class="libro"><span class="lb-ey">${p.libro.t}</span><div class="lb-esc" tabindex="0" aria-label="${p.libro.t}: usa las flechas para pasar las páginas"><div class="lb-p lb-iz"><img alt=""></div><div class="lb-p lb-de"><img alt=""></div><div class="lb-hoja"><div class="lb-f"><img alt=""></div><div class="lb-b"><img alt=""></div></div></div><div class="lb-ctl"><button class="lb-ant" aria-label="Página anterior">←</button><span class="lb-n"></span><button class="lb-sig" aria-label="Página siguiente">→</button></div></section>` : ''}
     ${p.pantalla ? `<div class="split"><div class="split-txt"><span class="split-ey">${(p.pantallaTxt || [])[0] || 'Vista completa'}</span><h3>${(p.pantallaTxt || [])[1] || p.pantalla[1]}</h3>${(p.pantallaTxt || [])[2] ? `<p>${p.pantallaTxt[2]}</p>` : ''}<small>Desliza dentro de la ventana para recorrerla ↕</small></div><figure class="mw"><div class="mw-bar"><i></i><i></i><i></i><b>${p.pantalla[1]}</b></div><div class="lap-scroll mw-scroll" tabindex="0" aria-label="Vista de ${p.pantalla[1]}: desliza para recorrerla"><img src="${p.pantalla[0]}" alt="Captura completa de ${p.pantalla[1]}"></div></figure></div>` : ''}
     ${p.grupos ? `<div class="desfs">${p.grupos.map(([n, d, ims], g) => `<section class="desf"><header><span class="desf-n">0${g + 1}</span><div><h3>${n}</h3><p>${d}</p></div></header><div class="desf-fotos">${ims.map((f, i) => `<button class="desf-f" style="--r:${[-3, 1.5, 4][i % 3]}deg" aria-label="${n}, foto ${i + 1}"><img loading="lazy" src="${f}" alt="${n}" data-cap="${n}"></button>`).join('')}</div></section>`).join('')}</div>` : ''}
+    ${p.lado ? `<div class="split lado"><div class="ptexto"><dl>${bloques}</dl>${p.cita ? `<blockquote class="cita">“${p.cita}”</blockquote>` : ''}${p.link ? `<a class="btn btn-negro" href="${p.link[0]}" target="_blank" rel="noopener">${p.link[1]} ↗</a>` : ''}</div><div class="lado-vis">${p.lado.tipo === 'foto' ? `<figure class="lado-foto"><img src="${p.lado.imgs[0][0]}" alt="${p.lado.imgs[0][1]}" data-cap="${p.lado.imgs[0][1]}"></figure>` : `${p.lado.tipo === 'tel' ? '<div class="tel">' : `<figure class="mw"><div class="mw-bar"><i></i><i></i><i></i><b>${p.lado.bar || ''}</b></div>`}<div class="sld">${p.lado.imgs.map(([f, c], i) => `<img ${i ? 'loading="lazy" ' : ''}src="${f}" alt="${c}" data-cap="${c}" class="${i ? '' : 'on'}">`).join('')}</div>${p.lado.tipo === 'tel' ? '</div>' : '</figure>'}${p.lado.imgs.length > 1 ? `<div class="sld-ctl"><button class="sld-a" aria-label="Anterior">←</button><span class="sld-cap">${p.lado.imgs[0][1]}</span><button class="sld-s" aria-label="Siguiente">→</button></div>` : ''}`}</div></div>` : ''}
     ${p.giro ? `<div class="vitrina">${p.giro.map(([fr, es, c, t]) => `<figure class="giro ${t}"><div class="giro-esc" tabindex="0" aria-label="${c}: arrastra para girar"><div class="giro-obj"><img class="cara" src="${fr}" alt="${c}, frente" draggable="false"><img class="cara atras${es ? '' : ' espejo'}" src="${es || fr}" alt="${c}, espalda" draggable="false"></div><i class="giro-sombra"></i></div><figcaption>${c} · arrastra para girar</figcaption></figure>`).join('')}</div>` : ''}
     ${secHtml}
     ${gal && !p.giro && !p.secciones ? `<div class="orbita" style="--alto:${n > 8 ? 660 : 560}px"><div class="eje"><i class="tr"></i><i class="fr"></i><span>${k}</span></div>${gal}</div>` : ''}
-    <div class="pdet solo">
-      <div class="ptexto"><dl>${bloques}</dl>${p.cita ? `<blockquote class="cita">“${p.cita}”</blockquote>` : ''}${p.link ? `<a class="btn btn-negro" href="${p.link[0]}" target="_blank" rel="noopener">${p.link[1]} ↗</a>` : ''}</div>
-      
-    </div>
+    ${p.lado ? '' : `<div class="pdet solo"><div class="ptexto"><dl>${bloques}</dl>${p.cita ? `<blockquote class="cita">“${p.cita}”</blockquote>` : ''}${p.link ? `<a class="btn btn-negro" href="${p.link[0]}" target="_blank" rel="noopener">${p.link[1]} ↗</a>` : ''}</div></div>`}
     ${apoyoHtml}
     ${marcas ? `<div class="marcas">${marcas}</div>` : ''}
     <a class="siguiente" href="#/${a.id}/${sig}"><span>Siguiente proyecto</span><b>${P[sig].titulo} →</b></a>`;
@@ -1137,6 +1172,20 @@ function vistaProyecto(a, k) {
     esc.onclick = e => { const r = esc.getBoundingClientRect(); ir(e.clientX - r.left > r.width / 2 ? 1 : -1); };
     esc.onkeydown = e => { if (e.key === 'ArrowRight') { e.preventDefault(); ir(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); ir(-1); } };
   });
+  cuerpo.querySelectorAll('.lado-vis').forEach(v => {
+    const sl = [...v.querySelectorAll('.sld img')], cap = v.querySelector('.sld-cap'), fo = v.querySelector('.lado-foto img');
+    if (fo) fo.onclick = () => abrirLB([{src: fo.src, cap: fo.dataset.cap}], 0);
+    if (!sl.length) return;
+    const mw = v.querySelector('.mw .sld'); if (mw) { const f = () => mw.style.setProperty('--ar', sl[0].naturalWidth + '/' + sl[0].naturalHeight); sl[0].complete && sl[0].naturalWidth ? f() : sl[0].addEventListener('load', f, {once: true}); }
+    let cur = 0, t;
+    const ir = n => { cur = (n + sl.length) % sl.length; sl.forEach((x, i) => x.classList.toggle('on', i === cur)); if (cap) cap.textContent = sl[cur].dataset.cap; if (sl[(cur + 1) % sl.length].loading) sl[(cur + 1) % sl.length].loading = 'eager'; };
+    const auto = () => { clearInterval(t); if (sl.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) t = setInterval(() => { if (!document.body.contains(v)) return clearInterval(t); ir(cur + 1); }, 3400); };
+    sl.forEach(x => x.onclick = () => abrirLB(sl.map(y => ({src: y.src, cap: y.dataset.cap})), cur));
+    const a = v.querySelector('.sld-a'), b = v.querySelector('.sld-s');
+    if (a) a.onclick = () => { ir(cur - 1); auto(); }; if (b) b.onclick = () => { ir(cur + 1); auto(); };
+    auto();
+  });
+  cuerpo.querySelectorAll('.carr-nav').forEach(n => { const c = n.closest('.sec-b').querySelector('.sec-carrusel'); const [a, b] = n.querySelectorAll('button'); a.onclick = () => c.scrollBy({left: -c.clientWidth * .8, behavior: 'smooth'}); b.onclick = () => c.scrollBy({left: c.clientWidth * .8, behavior: 'smooth'}); });
   cuerpo.querySelectorAll('.mw-web').forEach(w => { const f = w.querySelector('iframe'); const z = () => f.style.transform = `scale(${w.clientWidth / 1280})`; z(); new ResizeObserver(z).observe(w); });
   cuerpo.querySelectorAll('.mk').forEach(fg => {
     const im = fg.querySelector('img');
