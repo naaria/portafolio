@@ -479,7 +479,7 @@ b,strong,h1,h2,h3,dt,th{font-weight:600}
 .tel .sld{height:100%;border-radius:34px;background:#fff}
 .mw .sld{aspect-ratio:var(--ar,1);background:#f4f4f6}
 .lado-foto{margin:0}
-.lado-foto img{display:block;width:100%;border-radius:18px;box-shadow:0 30px 50px -30px rgba(20,30,60,.5);cursor:zoom-in}
+.lado-foto img{display:block;width:auto;max-width:100%;max-height:640px;margin:0 auto;border-radius:18px;box-shadow:0 30px 50px -30px rgba(20,30,60,.5);cursor:zoom-in}
 .sld-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;font-size:.82rem;color:var(--gris)}
 .sld-cap{min-width:150px;text-align:center}
 .sec-zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
@@ -795,8 +795,10 @@ const P = {
   "badiane": {titulo: "Contenido para La Badiane", marca: "La Badiane", tipo: "Freelance", anio: "2024",
     portada: "img/p/badiane/instagram.webp",
     resumen: "Fotografía de producto, reels, stories y posts para una cafetería.",
-    hice: ["Fotografía y video de producto en el local.", "Reels, stories y posts con una identidad cálida y cercana."],
-    imgs: [["img/p/badiane/instagram.webp", "El feed en Instagram"], ["img/p/badiane/post-101.webp", "Post para Instagram"], ["img/p/badiane/post-103.webp", "Post para Instagram"], ["img/p/badiane/post-97.webp", "Post para Instagram"], ["img/p/badiane/post-102.webp", "Post para Instagram"], ["img/p/badiane/post-105.webp", "Post para Instagram"], ["img/p/badiane/post-96.webp", "Post para Instagram"], ["img/p/badiane/post-100.webp", "Post para Instagram"], ["img/p/badiane/post-98.webp", "Post para Instagram"], ["img/p/badiane/post-99.webp", "Post para Instagram"], ["img/p/badiane/reel.webp", "Reel: el lugar perfecto para desayunar"], ["img/p/badiane/toma.webp", "Haciendo la toma"], ["img/p/badiane/bowl.webp", "La foto"], ["img/p/badiane/tripode.webp", "Grabando"], ["img/p/badiane/desayuno.webp", "Desayuno en La Badiane"]]},
+    reto: "La Badiane quería ser más visible y dar a conocer platos que muchos no conocían. Su público solía ser mayor y buscaban atraer a jóvenes de la generación Z con productos más sanos y de tendencia, con un contenido fresco, moderno y aesthetic.",
+    hice: ["Fotografía y video de producto en el local.", "Reels, stories y posts con un estilo fresco y aesthetic, pensados para la generación Z.", "Contenido que muestra los productos de la carta, sobre todo los menos conocidos."],
+    lado: {tipo: "foto", imgs: [["img/p/badiane/reel.webp", "Reel: el lugar perfecto para desayunar"]]},
+    imgs: [["img/p/badiane/post-101.webp", "Post para Instagram"], ["img/p/badiane/post-103.webp", "Post para Instagram"], ["img/p/badiane/post-97.webp", "Post para Instagram"], ["img/p/badiane/post-102.webp", "Post para Instagram"], ["img/p/badiane/post-105.webp", "Post para Instagram"], ["img/p/badiane/post-96.webp", "Post para Instagram"], ["img/p/badiane/post-100.webp", "Post para Instagram"], ["img/p/badiane/post-98.webp", "Post para Instagram"], ["img/p/badiane/post-99.webp", "Post para Instagram"], ["img/p/badiane/bowl.webp", "La foto"], ["img/p/badiane/desayuno.webp", "Desayuno en La Badiane"]]},
   "oslo": {titulo: "Contenido para Oslo Languages", marca: "Oslo Languages", tipo: "Freelance", anio: "2024",
     portada: "img/p/oslo/post-3.webp",
     resumen: "Estrategia digital, concepto creativo y posts para una academia de idiomas.",
