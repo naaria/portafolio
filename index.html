@@ -540,13 +540,14 @@ b,strong,h1,h2,h3,dt,th{font-weight:600}
 .lap-base{height:16px;margin:0 -7%;background:linear-gradient(#dcdde0,#b5b7bc);border-radius:0 0 18px 18px;position:relative}
 .lap-base::after{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:15%;height:6px;background:#a6a8ad;border-radius:0 0 8px 8px}
 .lap figcaption{font-size:.84rem;color:var(--gris);text-align:center;margin-top:14px}
-.desfs{display:grid;gap:56px;margin:34px 0 20px}
+.desfs{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin:30px 0 20px}
+@media (max-width:860px){.desfs{grid-template-columns:1fr}}
 .desf header{display:flex;gap:18px;align-items:baseline;margin-bottom:22px}
 .desf-n{font-size:.8rem;font-weight:600;color:#3f97c9;letter-spacing:.1em}
-.desf h3{font-size:1.4rem;font-weight:600;letter-spacing:-.02em}
+.desf h3{font-size:1.15rem;font-weight:600;letter-spacing:-.02em}
 .desf p{font-size:.92rem;color:var(--gris);margin-top:4px}
-.desf-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.desf-f{border:0;background:#fff;cursor:zoom-in;padding:8px;border-radius:6px;box-shadow:0 24px 40px -22px rgba(0,0,0,.5);transform:rotate(var(--r));transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.desf-fotos{display:grid;grid-template-columns:repeat(3,minmax(0,96px));gap:12px}
+.desf-f{border:0;background:#fff;cursor:default;padding:5px;pointer-events:none;border-radius:6px;box-shadow:0 24px 40px -22px rgba(0,0,0,.5);transform:rotate(var(--r));transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
 .desf-f img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
 .desf-f:hover,.desf-f:focus-visible{transform:rotate(0) translateY(-10px) scale(1.04);box-shadow:0 34px 50px -24px rgba(0,0,0,.55);position:relative;z-index:2}
 @media (max-width:700px){.desf-fotos{grid-template-columns:1fr 1fr}}
@@ -902,15 +903,15 @@ const P = {
     hice: ["Ayudé al equipo de Enter Tech School a crear las piezas del Enter Alumni Night.", "Diseñé las invitaciones personalizadas para los instructores."],
     imgs: [["img/p/alumni-night/anuncio.webp", "Anuncio del evento"], ["img/p/alumni-night/invitacion.webp", "Invitación a instructores"]]},
   "impulsa": {titulo: "Tour de la Moda: la edición Cusco", marca: "Chio Lecca Fashion School", tipo: "Trabajo", anio: "2024",
-    portada: "img/chiolecca/conferencia.webp",
+    portada: "img/cards/chiolecca.webp",
     resumen: "Gestioné la edición Cusco desde Lima: aliados, local, inscripciones, contenidos, prensa e invitados.",
     historia: [["01 · El encargo", "El Tour de la Moda llega a Cusco", ["El Tour de la Moda es un evento de Chio Lecca Fashion School con Rocío Lecca, fundadora de la escuela. Me dejaron a cargo de la gestión de la edición Cusco: el antes, el durante y el después.", "Lo coordiné todo desde Lima, mientras un equipo en Cusco me apoyaba con la impresión, los banners y que todo saliera bien en el lugar."], [["img/p/impulsa/conferencia.webp", "Conferencia en el Palacio Municipal del Cusco"]]], ["02 · Los aliados", "Un local y un espacio para las modelos", ["Como la conferencia iba a brindar información de negocio y emprendimiento, coordiné con la Municipalidad Provincial del Cusco y sus regidores para que nos prestaran el local, la Sala Machu Picchu del Palacio Municipal, y un espacio para el fitting de las modelos del desfile."], [["img/p/impulsa/cusco-evento.webp", "Rocío Lecca con invitados locales"]]], ["03 · La expectativa", "Algo grande está llegando a Cusco", ["Lancé la campaña de intriga en redes y diseñé el volante del evento con inscripción por QR, que envié a Cusco para su difusión.", "Me encargué de las inscripciones, los registros y los contenidos."], [["img/p/impulsa/expectativa-3.webp", "Campaña de expectativa en Cusco"], ["img/p/impulsa/volante.webp", "Volante del evento en Cusco"]]], ["04 · La prensa", "Que Cusco se enterara", ["Redacté las notas de prensa, coordiné con medios y radio, y conseguí entrevistas para Rocío Lecca, como en «Hablemos Claro» de Tevesur (Canal 23)."], [["img/p/impulsa/tv-cusco.webp", "Rocío Lecca en «Hablemos Claro», Tevesur"]]], ["05 · Los invitados", "Invitaciones formales", ["Envié invitaciones formales a figuras importantes del rubro, como la diseñadora Jessica Newton."], [["img/p/impulsa/invitacion.webp", "Invitación personalizada a Jessica Newton"]]], ["06 · El día", "El evento más grande que he organizado", ["Asistieron alrededor de 150 personas y todo salió bien. Es el evento más grande que he realizado."], [["img/p/impulsa/auditorio.webp", "El auditorio durante la conferencia"]]]],
     imgs: []},
   "desfiles": {titulo: "Cobertura de desfiles de moda", marca: "Chio Lecca Fashion School", tipo: "Trabajo", anio: "2024",
-    portada: "img/chiolecca/qu-1.webp?v=2",
-    resumen: "Foto, video y contenido en vivo para tres desfiles: Quimera, Orígenes y el desfile de egresadas.",
-    hice: ["Cubrí los desfiles con foto y video desde la pasarela.", "Contenido en vivo para las redes de Chio Lecca durante cada evento.", "Selección y edición de las mejores tomas para publicar."],
-    grupos: [["Quimera", "Cobertura en foto, video y redes en vivo de un desfile nocturno entre jardines.", ["img/chiolecca/qu-1.webp?v=2", "img/chiolecca/qu-2.webp?v=2", "img/chiolecca/qu-3.webp?v=2"]], ["Orígenes", "Cobertura en foto, video y redes en vivo, con Ani Alvarez Calderón, KUNA y Gaya Joyas.", ["img/chiolecca/or-1.webp?v=2", "img/chiolecca/or-2.webp?v=2", "img/chiolecca/or-3.webp?v=2"]], ["Desfile de egresadas", "Cobertura del desfile final de las egresadas de Chio Lecca.", ["img/chiolecca/eg-1.webp?v=2", "img/chiolecca/eg-2.webp?v=2", "img/chiolecca/eg-3.webp?v=2"]]],
+    portada: "img/cards/desfiles.webp",
+    resumen: "Foto, video y contenido en vivo para tres desfiles, como parte del equipo de Club Chio de Chio Lecca.",
+    hice: ["Como parte del equipo de Club Chio, de Chio Lecca, cubrí los desfiles con foto y video desde la pasarela.", "Contenido en vivo para las redes de Chio Lecca durante cada evento.", "Selección y edición de las mejores tomas para publicar."],
+    grupos: [["Quimera", "Cobertura en foto, video y redes en vivo de un desfile nocturno entre jardines.", ["img/chiolecca/mini/qu-1.webp", "img/chiolecca/mini/qu-2.webp", "img/chiolecca/mini/qu-3.webp"]], ["Orígenes", "Cobertura en foto, video y redes en vivo, con Ani Alvarez Calderón, KUNA y Gaya Joyas.", ["img/chiolecca/mini/or-1.webp", "img/chiolecca/mini/or-2.webp", "img/chiolecca/mini/or-3.webp"]], ["Desfile de egresadas", "Cobertura del desfile final de las egresadas de Chio Lecca.", ["img/chiolecca/mini/eg-1.webp", "img/chiolecca/mini/eg-2.webp", "img/chiolecca/mini/eg-3.webp"]]],
     imgs: []},
   "anda": {titulo: "Premios ANDA 2024: cobertura en vivo", marca: "ANDA Perú", tipo: "Freelance", anio: "2024",
     portada: "img/anda/trofeos-1.webp",
@@ -1175,7 +1176,7 @@ function vistaProyecto(a, k) {
     ${apoyoHtml}
     ${marcas ? `<div class="marcas">${marcas}</div>` : ''}
     <a class="siguiente" href="#/${a.id}/${sig}"><span>Siguiente proyecto</span><b>${P[sig].titulo} →</b></a>`;
-  const ims = [...cuerpo.querySelectorAll('.orbita img, .desf-f img, .sec-zoom img, .apoyo img, .fan img')];
+  const ims = [...cuerpo.querySelectorAll('.orbita img, .sec-zoom img, .apoyo img, .fan img')];
   const orb = cuerpo.querySelector('.orbita');
   if (orb) { requestAnimationFrame(() => requestAnimationFrame(() => orb.classList.add('lista')));
     orb.onmousemove = e => { const r = orb.getBoundingClientRect(); orb.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); orb.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); };
