@@ -424,6 +424,9 @@ b,strong,h1,h2,h3,dt,th{font-weight:600}
 .mw-scroll{height:min(460px,62vw);overflow-y:auto;overscroll-behavior:contain;background:#fff;scrollbar-width:thin;outline:none}
 .mw-scroll:focus-visible{box-shadow:inset 0 0 0 3px #3f97c9}
 .mw-scroll img{display:block;width:100%;height:auto}
+.mw-web{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b0b0c}
+.mw-web iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0}
+.split-txt .web-abrir{display:inline-block;margin-top:12px;font-size:.85rem;color:var(--acento);text-decoration:none}
 @media (max-width:760px){.split{grid-template-columns:1fr}.split .mw{order:-1}}
 .secs{margin:10px 0 30px}
 .sec-b{margin:46px 0}
@@ -670,7 +673,7 @@ const P = {
       {tipo: "img", t: "Merch", d: "Mockup final: tote bag, tarjetero para celular, libreta «Pensar mejor. Ejecutar mejor.» y flyer.", imgs: [["img/casos/enterx-merch.webp", "Merch de EnterX"]]},
       {tipo: "deck", ey: "Brochure · primera versión", t: "El primer brochure", d: "En fondo claro: quiénes somos, el problema de la IA en las empresas, servicios y productos.", imgs: [["img/p/enterx/brochure-v1-1.webp", "Portada"], ["img/p/enterx/brochure-v1-2.webp", "Nosotros"], ["img/p/enterx/brochure-v1-3.webp", "¿IA agéntica?"], ["img/p/enterx/brochure-v1-4.webp", "Servicios"], ["img/p/enterx/brochure-v1-5.webp", "Productos"], ["img/p/enterx/brochure-v1-6.webp", "IA en empresas"]]},
       {tipo: "deck", ey: "Brochure · segunda versión", t: "El segundo brochure", d: "Pasa al negro y rojo del manual y ordena la oferta en formación, implementación y productos.", imgs: [["img/p/enterx/brochure-v2-1.webp", "Portada"], ["img/p/enterx/brochure-v2-2.webp", "Nosotros"], ["img/p/enterx/brochure-v2-3.webp", "IA en el mundo"], ["img/p/enterx/brochure-v2-4.webp", "Servicios y productos"], ["img/p/enterx/brochure-v2-5.webp", "Implementación y productos"], ["img/p/enterx/brochure-v2-6.webp", "IA en empresas"]]},
-      {tipo: "deck", ey: "Catálogo interactivo · demo", t: "Un catálogo que gira", d: "Versión web que quedó en demo, sin lanzar: un planeta plateado como el logo gira mientras bajas y presenta un producto a la vez.", imgs: [["img/p/enterx/catalogo-demo-1.webp", "Portada"], ["img/p/enterx/catalogo-demo-2.webp", "Luna"], ["img/p/enterx/catalogo-demo-3.webp", "Datos"], ["img/p/enterx/catalogo-demo-4.webp", "Desarrollo web agéntico"], ["img/p/enterx/catalogo-demo-5.webp", "Forward Deployed Engineer"], ["img/p/enterx/catalogo-demo-6.webp", "Soluciones a medida"], ["img/p/enterx/catalogo-demo-7.webp", "¿Qué necesita resolver tu empresa?"]]}
+      {tipo: "web", ey: "Catálogo interactivo · demo", t: "Un catálogo que gira", d: "Versión web que quedó en demo, sin lanzar: un planeta plateado como el logo gira mientras bajas y presenta un producto a la vez.", src: "demos/enterx-catalogo.html", bar: "Catálogo EnterX · demo"}
     ]},
   "cetemin": {titulo: "Workbooks de Inglés Técnico para CETEMIN", marca: "EnterX × CETEMIN", tipo: "Trabajo", anio: "2026",
     portada: "img/cetemin/cetemin-x-enter.webp",
@@ -1029,6 +1032,7 @@ function vistaProyecto(a, k) {
     <div class="deck-tira" role="tablist">${sls.map(([f, c], i) => `<button role="tab" aria-label="${c}" class="${i ? '' : 'on'}" data-i="${i}"><img loading="lazy" src="${f}" alt=""></button>`).join('')}</div></div><figure class="mw deck-pc"><div class="mw-bar"><i></i><i></i><i></i><b>Presentación</b></div><button class="ap-img" aria-label="Ver presentación en grande"><span class="mk-pant">${sls.map(([f, c], i) => `<img ${i ? 'loading="lazy" ' : ''}src="${f}" alt="${c}" data-cap="${c}" class="${i ? '' : 'on'}">`).join('')}</span></button></figure></div>`;
   const deckHtml = deck ? mkDeck(slides, 'Presentación', (p.deckTxt || [])[0] || 'Recorre la presentación', (p.deckTxt || [])[1]) : '';
   const secHtml = p.secciones ? `<div class="secs">${p.secciones.map((x, g) => x.tipo === 'deck' ? mkDeck(x.imgs, x.ey || 'Presentación', x.t, x.d)
+    : x.tipo === 'web' ? `<div class="split web-sec"><div class="split-txt"><span class="split-ey">${x.ey}</span><h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}<small>Desliza dentro de la ventana para recorrerlo ↕</small><a class="web-abrir" href="${x.src}" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a></div><figure class="mw"><div class="mw-bar"><i></i><i></i><i></i><b>${x.bar || 'Vista previa'}</b></div><div class="mw-web"><iframe loading="lazy" src="${x.src}" title="${x.t}"></iframe></div></figure></div>`
     : `<section class="sec-b"><header class="sec-h"><span>0${g + 1}</span><div><h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}</div></header><div class="sec-${x.tipo}">${x.imgs.map(([f, c]) => `<figure><button class="sec-zoom" aria-label="${c}"><img loading="lazy" src="${f}" alt="${c}" data-cap="${c}"></button>${x.tipo === 'fila' ? `<figcaption>${c}</figcaption>` : ''}</figure>`).join('')}</div></section>`).join('')}</div>` : '';
   const apoyoHtml = apoyo.length ? `<section class="apoyo-sec"><h3>Proceso y material de apoyo</h3>${deckHtml}<div class="apoyo">${resto.map(([f, c], i) => `<figure class="mk mk-${pista(f)}" data-url="${urlDe(f)}" style="--rz:${((i % 3) - 1) * 1.6}deg"><button class="ap-img" aria-label="${c}"><span class="mk-bar"><i></i><i></i><i></i><b>${urlDe(f)}</b></span><span class="mk-pant"><img loading="lazy" src="${f}" alt="${c}" data-cap="${c}"></span><span class="mk-base"></span></button><figcaption>${c}</figcaption></figure>`).join('')}</div></section>` : '';
   const dos = n > 8, n1 = dos ? Math.ceil(n * 0.42) : n;
@@ -1083,6 +1087,7 @@ function vistaProyecto(a, k) {
     dk.querySelector('.deck-pc .ap-img').onclick = () => abrirLB(sl.map(x => ({src: x.src, cap: x.dataset.cap})), cur);
     auto();
   });
+  cuerpo.querySelectorAll('.mw-web').forEach(w => { const f = w.querySelector('iframe'); const z = () => f.style.transform = `scale(${w.clientWidth / 1280})`; z(); new ResizeObserver(z).observe(w); });
   cuerpo.querySelectorAll('.mk').forEach(fg => {
     const im = fg.querySelector('img');
     const decide = () => { if (!fg.classList.contains('mk-auto')) return; const r = im.naturalHeight / im.naturalWidth; fg.classList.remove('mk-auto'); fg.classList.add(r > 1.45 ? 'mk-tel' : 'mk-nav'); };
