@@ -426,6 +426,27 @@ b,strong,h1,h2,h3,dt,th{font-weight:600}
 .mw-scroll img{display:block;width:100%;height:auto}
 .mw-web{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b0b0c}
 .mw-web iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0}
+.libro{margin:26px auto 48px;max-width:1000px}
+.lb-ey{display:block;text-align:center;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acento);margin-bottom:14px}
+.lb-esc{position:relative;aspect-ratio:1818/1287;perspective:2800px;outline:none;cursor:pointer}
+.lb-p,.lb-hoja>div{position:absolute;top:0;width:50%;height:100%;background:#fff}
+.lb-p img,.lb-hoja img{display:block;width:100%;height:100%;object-fit:cover}
+.lb-p{box-shadow:0 30px 50px -30px rgba(20,30,60,.5),0 0 0 1px rgba(0,0,0,.06)}
+.lb-iz{left:0}.lb-de{left:50%}
+.lb-p.vacia{visibility:hidden}
+.lb-p::after,.lb-hoja>div::after{content:"";position:absolute;inset:0;pointer-events:none}
+.lb-iz::after,.lb-hoja .lb-b::after{background:linear-gradient(to left,rgba(0,0,0,.16),transparent 7%)}
+.lb-de::after,.lb-hoja .lb-f::after{background:linear-gradient(to right,rgba(0,0,0,.16),transparent 7%)}
+.lb-hoja{position:absolute;top:0;left:50%;width:50%;height:100%;transform-style:preserve-3d;transform-origin:0 50%;z-index:3;display:none}
+.lb-hoja.izq{left:0;transform-origin:100% 50%}
+.lb-hoja>div{left:0;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.lb-hoja .lb-b{transform:rotateY(180deg)}
+.lb-hoja.izq .lb-f::after{background:linear-gradient(to left,rgba(0,0,0,.16),transparent 7%)}
+.lb-hoja.izq .lb-b::after{background:linear-gradient(to right,rgba(0,0,0,.16),transparent 7%)}
+.lb-ctl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px;font-size:.85rem;color:var(--gris)}
+.lb-ctl button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(0,0,0,.14);background:#fff;font-size:1rem;cursor:pointer}
+.lb-ctl button:disabled{opacity:.3;cursor:default}
+.lb-n{min-width:120px;text-align:center}
 .split-txt .web-abrir{display:inline-block;margin-top:12px;font-size:.85rem;color:var(--acento);text-decoration:none}
 @media (max-width:760px){.split{grid-template-columns:1fr}.split .mw{order:-1}}
 .secs{margin:10px 0 30px}
@@ -675,13 +696,14 @@ const P = {
       {tipo: "deck", ey: "Brochure · segunda versión", t: "El segundo brochure", d: "Pasa al negro y rojo del manual y ordena la oferta en formación, implementación y productos.", imgs: [["img/p/enterx/brochure-v2-1.webp", "Portada"], ["img/p/enterx/brochure-v2-2.webp", "Nosotros"], ["img/p/enterx/brochure-v2-3.webp", "IA en el mundo"], ["img/p/enterx/brochure-v2-4.webp", "Servicios y productos"], ["img/p/enterx/brochure-v2-5.webp", "Implementación y productos"], ["img/p/enterx/brochure-v2-6.webp", "IA en empresas"]]},
       {tipo: "web", ey: "Catálogo interactivo · demo", t: "Un catálogo que gira", d: "Versión web que quedó en demo, sin lanzar: un planeta plateado como el logo gira mientras bajas y presenta un producto a la vez.", src: "demos/enterx-catalogo.html", bar: "Catálogo EnterX · demo"}
     ]},
-  "cetemin": {titulo: "Workbooks de Inglés Técnico para CETEMIN", marca: "EnterX × CETEMIN", tipo: "Trabajo", anio: "2026",
+  "cetemin": {titulo: "Workbooks de Inglés Técnico para CETEMIN", marca: "Enter Tech School × CETEMIN", tipo: "Trabajo", anio: "2026",
     portada: "img/cetemin/cetemin-x-enter.webp",
-    resumen: "Diseño de un producto editorial: ediciones para alumno y docente en dos carreras.",
-    reto: "CETEMIN, instituto técnico minero, necesitaba material de inglés técnico propio para sus carreras, coherente con su marca y útil en clase.",
-    hice: ["Lideré el diseño del producto: sistema visual, estructura de sesiones y guía de estilo.", "Diseñé dos ediciones por carrera: Student Workbook y Teacher’s Edition con respuestas resaltadas.", "Adapté el sistema a cada especialidad (Maquinaria Pesada y Sistemas Eléctricos e Instrumentación), con imágenes y ejercicios del rubro."],
-    res: "Workbooks de 10 sesiones listos para imprimir, con un sistema de diseño reutilizable para nuevas carreras.",
-    imgs: [["img/cetemin/cetemin-x-enter.webp", "CETEMIN × Enter Tech School"], ["img/cetemin/portada-mmp.webp", "Portada: Maquinaria Pesada"], ["img/cetemin/portada-mseii.webp", "Portada: Sistemas Eléctricos e Instrumentación"], ["img/cetemin/indice.webp", "Índice de sesiones"], ["img/cetemin/introduccion.webp", "Introducción"], ["img/cetemin/sesion-alumno.webp", "Sesión: versión alumno"], ["img/cetemin/sesion-docente.webp", "Sesión: versión docente"], ["img/cetemin/sistema-refrigeracion.webp", "Ejercicio técnico"], ["img/cetemin/reporte.webp", "Reporte de mantenimiento"]]},
+    resumen: "Diseño de un producto editorial: seis workbooks, en versión alumno y docente, para tres carreras.",
+    libro: {t: "Student Workbook · Mantenimiento de Maquinaria Pesada", imgs: ["img/p/cetemin-wb/p01.webp", "img/p/cetemin-wb/p02.webp", "img/p/cetemin-wb/p03.webp", "img/p/cetemin-wb/p04.webp", "img/p/cetemin-wb/p05.webp", "img/p/cetemin-wb/p06.webp", "img/p/cetemin-wb/p07.webp", "img/p/cetemin-wb/p08.webp", "img/p/cetemin-wb/p09.webp", "img/p/cetemin-wb/p10.webp", "img/p/cetemin-wb/p11.webp", "img/p/cetemin-wb/p12.webp", "img/p/cetemin-wb/p13.webp", "img/p/cetemin-wb/p14.webp", "img/p/cetemin-wb/p15.webp", "img/p/cetemin-wb/p16.webp", "img/p/cetemin-wb/p17.webp", "img/p/cetemin-wb/p18.webp", "img/p/cetemin-wb/p19.webp", "img/p/cetemin-wb/p20.webp", "img/p/cetemin-wb/p21.webp", "img/p/cetemin-wb/p22.webp", "img/p/cetemin-wb/p23.webp", "img/p/cetemin-wb/p24.webp", "img/p/cetemin-wb/p25.webp", "img/p/cetemin-wb/p26.webp"]},
+    reto: "CETEMIN, instituto técnico minero, necesitaba material de inglés técnico propio para sus carreras, coherente con su marca y útil en clase. El proyecto se hizo desde Enter Tech School y yo lideré el diseño.",
+    hice: ["Diseñé 6 workbooks: Student Workbook y Teacher’s Edition para tres carreras: Mantenimiento de Maquinaria Pesada, Mantenimiento de Sistemas Eléctricos e Instrumentación Industrial, y Gestión de Mantenimiento Industrial.", "Definí el sistema visual, la estructura de cada sesión y la guía de estilo, alineados a la marca de CETEMIN.", "En la Teacher’s Edition, las respuestas quedan resaltadas para el docente.", "Adapté cada workbook a su especialidad, con imágenes y ejercicios del rubro."],
+    res: "Seis workbooks de 10 sesiones listos para imprimir, con un sistema de diseño reutilizable para nuevas carreras.",
+    imgs: []},
   "alexander": {titulo: "Rebranding de Alexander Construye", marca: "Alexander Construye", tipo: "Freelance", anio: "2024",
     portada: "img/alexander/rebranding.webp?v=2",
     resumen: "Nueva identidad, manual de marca y presencia digital para una inmobiliaria con 18 años de historia.",
@@ -966,7 +988,7 @@ lb.onclick = e => { if (e.target === lb) lb.classList.remove('abierto'); };
 /* --- Casos destacados --- */
 const DEST = [
   ['marca', 'enterx', 'EnterX · B2B', 'Gestiono la relación con clientes corporativos y stakeholders: propuestas, presentaciones y seguimiento.'],
-  ['marca', 'cetemin', 'CETEMIN · cliente', 'Del brief a los workbooks listos para el aula: sistema visual, dos carreras y versiones alumno y docente.'],
+  ['marca', 'cetemin', 'CETEMIN · cliente', 'Del brief a los workbooks listos para el aula: sistema visual, tres carreras y versiones alumno y docente.'],
   ['eventos', 'impulsa', 'Chio Lecca · prensa', 'Coordiné aliados locales y medios en Cusco para la agenda de la CEO, con entrevista en TV regional.'],
   ['marca', 'alexander', 'Alexander Construye · cliente', 'Del diagnóstico al rebranding completo, presentado al cliente y aplicado en web, redes y merch.', 'img/p/alexander/merch-1.webp']
 ];
@@ -1047,6 +1069,7 @@ function vistaProyecto(a, k) {
   const idx = a.proyectos.indexOf(k), sig = a.proyectos[(idx + 1) % a.proyectos.length];
   cuerpo.innerHTML = `<a class="volver" href="#/${a.id}">← ${a.nombre}</a>
     <header class="v-head"><div class="chips">${tag(p)}<span>${meta(p)}</span></div><h2>${p.titulo}</h2><p>${p.resumen}</p></header>
+    ${p.libro ? `<section class="libro"><span class="lb-ey">${p.libro.t}</span><div class="lb-esc" tabindex="0" aria-label="${p.libro.t}: usa las flechas para pasar las páginas"><div class="lb-p lb-iz"><img alt=""></div><div class="lb-p lb-de"><img alt=""></div><div class="lb-hoja"><div class="lb-f"><img alt=""></div><div class="lb-b"><img alt=""></div></div></div><div class="lb-ctl"><button class="lb-ant" aria-label="Página anterior">←</button><span class="lb-n"></span><button class="lb-sig" aria-label="Página siguiente">→</button></div></section>` : ''}
     ${p.pantalla ? `<div class="split"><div class="split-txt"><span class="split-ey">${(p.pantallaTxt || [])[0] || 'Vista completa'}</span><h3>${(p.pantallaTxt || [])[1] || p.pantalla[1]}</h3>${(p.pantallaTxt || [])[2] ? `<p>${p.pantallaTxt[2]}</p>` : ''}<small>Desliza dentro de la ventana para recorrerla ↕</small></div><figure class="mw"><div class="mw-bar"><i></i><i></i><i></i><b>${p.pantalla[1]}</b></div><div class="lap-scroll mw-scroll" tabindex="0" aria-label="Vista de ${p.pantalla[1]}: desliza para recorrerla"><img src="${p.pantalla[0]}" alt="Captura completa de ${p.pantalla[1]}"></div></figure></div>` : ''}
     ${p.grupos ? `<div class="desfs">${p.grupos.map(([n, d, ims], g) => `<section class="desf"><header><span class="desf-n">0${g + 1}</span><div><h3>${n}</h3><p>${d}</p></div></header><div class="desf-fotos">${ims.map((f, i) => `<button class="desf-f" style="--r:${[-3, 1.5, 4][i % 3]}deg" aria-label="${n}, foto ${i + 1}"><img loading="lazy" src="${f}" alt="${n}" data-cap="${n}"></button>`).join('')}</div></section>`).join('')}</div>` : ''}
     ${p.giro ? `<div class="vitrina">${p.giro.map(([fr, es, c, t]) => `<figure class="giro ${t}"><div class="giro-esc" tabindex="0" aria-label="${c}: arrastra para girar"><div class="giro-obj"><img class="cara" src="${fr}" alt="${c}, frente" draggable="false"><img class="cara atras${es ? '' : ' espejo'}" src="${es || fr}" alt="${c}, espalda" draggable="false"></div><i class="giro-sombra"></i></div><figcaption>${c} · arrastra para girar</figcaption></figure>`).join('')}</div>` : ''}
@@ -1086,6 +1109,32 @@ function vistaProyecto(a, k) {
     th.forEach((b, i) => b.onclick = () => { ir(i); auto(); });
     dk.querySelector('.deck-pc .ap-img').onclick = () => abrirLB(sl.map(x => ({src: x.src, cap: x.dataset.cap})), cur);
     auto();
+  });
+  cuerpo.querySelectorAll('.libro').forEach(lb => {
+    const L = p.libro.imgs, V = [[null, 0]];
+    for (let i = 1; i < L.length; i += 2) V.push([i, i + 1 < L.length ? i + 1 : null]);
+    const $ = q => lb.querySelector(q), iz = $('.lb-iz'), de = $('.lb-de'), hoja = $('.lb-hoja'), esc = $('.lb-esc');
+    const pon = (el, i) => { el.classList.toggle('vacia', i == null); if (i != null) { const im = el.querySelector('img'); im.src = L[i]; im.alt = 'Página ' + (i + 1); } };
+    const pre = v => (V[v] || []).forEach(i => { if (i != null) new Image().src = L[i]; });
+    let v = 0, ocupado = false;
+    const rot = () => { const [a, b] = V[v]; $('.lb-n').textContent = a == null ? 'Portada' : b == null ? 'Contraportada' : `Páginas ${a + 1}–${b + 1} de ${L.length}`; $('.lb-ant').disabled = v === 0; $('.lb-sig').disabled = v === V.length - 1; pre(v + 1); pre(v - 1); };
+    pon(iz, V[0][0]); pon(de, V[0][1]); rot();
+    const ir = d => {
+      const n = v + d; if (ocupado || n < 0 || n >= V.length) return;
+      const [a, b] = V[v], [c, e] = V[n];
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v = n; pon(iz, c); pon(de, e); return rot(); }
+      ocupado = true; hoja.classList.toggle('izq', d < 0);
+      pon(hoja.querySelector('.lb-f'), d > 0 ? b : a); pon(hoja.querySelector('.lb-b'), d > 0 ? c : e);
+      d > 0 ? pon(de, e) : pon(iz, c);
+      hoja.style.transition = 'none'; hoja.style.transform = 'rotateY(0)'; hoja.style.display = 'block'; hoja.offsetWidth;
+      hoja.style.transition = 'transform .8s cubic-bezier(.35,.1,.25,1)'; hoja.style.transform = `rotateY(${d > 0 ? -180 : 180}deg)`;
+      const fin = () => { d > 0 ? pon(iz, c) : pon(de, e); hoja.style.display = 'none'; ocupado = false; };
+      setTimeout(fin, 820);
+      v = n; rot();
+    };
+    $('.lb-ant').onclick = () => ir(-1); $('.lb-sig').onclick = () => ir(1);
+    esc.onclick = e => { const r = esc.getBoundingClientRect(); ir(e.clientX - r.left > r.width / 2 ? 1 : -1); };
+    esc.onkeydown = e => { if (e.key === 'ArrowRight') { e.preventDefault(); ir(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); ir(-1); } };
   });
   cuerpo.querySelectorAll('.mw-web').forEach(w => { const f = w.querySelector('iframe'); const z = () => f.style.transform = `scale(${w.clientWidth / 1280})`; z(); new ResizeObserver(z).observe(w); });
   cuerpo.querySelectorAll('.mk').forEach(fg => {
