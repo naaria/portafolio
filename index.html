@@ -426,9 +426,10 @@ b,strong,h1,h2,h3,dt,th{font-weight:600}
 .mw-scroll img{display:block;width:100%;height:auto}
 .mw-web{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b0b0c}
 .mw-web iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0}
-.libro{margin:26px auto 48px;max-width:1000px}
+.libro{margin:8px auto 48px;width:min(100%,1000px,calc((100vh - 170px) * 1.413))}
 .lb-ey{display:block;text-align:center;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acento);margin-bottom:14px}
-.lb-esc{position:relative;aspect-ratio:1818/1287;perspective:2800px;outline:none;cursor:pointer}
+.lb-esc{position:relative;aspect-ratio:1818/1287;perspective:2800px;outline:none;cursor:pointer;transition:transform .8s cubic-bezier(.35,.1,.25,1)}
+.lb-esc.ini{transform:translateX(-25%)}.lb-esc.fin{transform:translateX(25%)}
 .lb-p,.lb-hoja>div{position:absolute;top:0;width:50%;height:100%;background:#fff}
 .lb-p img,.lb-hoja img{display:block;width:100%;height:100%;object-fit:cover}
 .lb-p{box-shadow:0 30px 50px -30px rgba(20,30,60,.5),0 0 0 1px rgba(0,0,0,.06)}
@@ -1117,7 +1118,7 @@ function vistaProyecto(a, k) {
     const pon = (el, i) => { el.classList.toggle('vacia', i == null); if (i != null) { const im = el.querySelector('img'); im.src = L[i]; im.alt = 'Página ' + (i + 1); } };
     const pre = v => (V[v] || []).forEach(i => { if (i != null) new Image().src = L[i]; });
     let v = 0, ocupado = false;
-    const rot = () => { const [a, b] = V[v]; $('.lb-n').textContent = a == null ? 'Portada' : b == null ? 'Contraportada' : `Páginas ${a + 1}–${b + 1} de ${L.length}`; $('.lb-ant').disabled = v === 0; $('.lb-sig').disabled = v === V.length - 1; pre(v + 1); pre(v - 1); };
+    const rot = () => { const [a, b] = V[v]; esc.classList.toggle('ini', a == null); esc.classList.toggle('fin', b == null); $('.lb-n').textContent = a == null ? 'Portada' : b == null ? 'Contraportada' : `Páginas ${a + 1}–${b + 1} de ${L.length}`; $('.lb-ant').disabled = v === 0; $('.lb-sig').disabled = v === V.length - 1; pre(v + 1); pre(v - 1); };
     pon(iz, V[0][0]); pon(de, V[0][1]); rot();
     const ir = d => {
       const n = v + d; if (ocupado || n < 0 || n >= V.length) return;
