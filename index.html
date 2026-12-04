@@ -511,6 +511,17 @@ b,strong,h1,h2,h3,dt,th{font-weight:600}
 .post-copy p{margin:0 0 10px}
 .destaca-img{margin:0;text-align:center}.destaca-img img{max-height:420px;max-width:100%;filter:drop-shadow(0 24px 30px rgba(20,30,60,.25))}
 .hero-img.ancha{max-width:860px}
+.escala{margin:46px 0 10px;padding:34px 24px;border-radius:22px;background:linear-gradient(135deg,#0d0d10,#1d1d22);color:#fff;text-align:center}
+.esc-ey{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:#ff6b5e}
+.esc-fila{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px 0 14px;flex-wrap:wrap}
+.esc-c{padding:16px 22px;border-radius:16px;border:1px solid rgba(255,255,255,.18);min-width:200px}
+.esc-c b{display:block;font-size:1.2rem;font-weight:600;letter-spacing:-.01em}
+.esc-c small{display:block;font-size:.8rem;color:rgba(255,255,255,.6);margin-top:4px}
+.esc-a{background:#d9281a;border-color:#d9281a}
+.esc-a small{color:rgba(255,255,255,.85)}
+.esc-f{width:70px;height:2px;background:linear-gradient(90deg,rgba(255,255,255,.2),#ff6b5e);position:relative}
+.esc-f::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:9px solid #ff6b5e;border-right:0}
+.escala p{color:rgba(255,255,255,.7);font-size:.92rem;margin:0}
 .hero-img{max-width:540px;margin:22px auto 10px}
 .historia{margin:26px 0 10px}
 .hist-c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,5vw,60px);align-items:center;padding:34px 0;border-top:1px solid var(--linea)}
@@ -898,7 +909,8 @@ const P = {
     lado: {tipo: "foto", imgs: [["img/casos/workshop-foto2.webp", "Edición presencial del workshop"]]},
     imgs: [],
     secciones: [
-      {tipo: "carrusel", t: "Lanzamiento", imgs: [["img/enterx/nuevo-producto.webp", "Nuevo producto: Workshop in Company"], ["img/casos/workshop-foto.webp", "Workshop presencial"]]},
+      {tipo: "carrusel", t: "Las ediciones de octubre y noviembre", d: "Así se vivió el taller: líderes construyendo con IA sobre casos reales.", imgs: [["img/p/workshop/oct-1.webp", "Edición de octubre"], ["img/p/workshop/oct-2.webp", "Edición de octubre: práctica guiada"], ["img/p/workshop/oct-3.webp", "Edición de octubre"], ["img/p/workshop/oct-4.webp", "Edición de octubre"], ["img/p/workshop/nov-1.webp", "Edición de noviembre"], ["img/p/workshop/nov-2.webp", "Edición de noviembre: el grupo"]]},
+      {tipo: "escala", de: ["IA para Líderes", "Workshop abierto · ediciones mensuales"], a: ["Workshop in Company", "El mismo taller, dentro de cada empresa"], d: "La prueba social de las ediciones abiertas abrió la puerta a las empresas."},
       {tipo: "scroll", ey: "Brochure", t: "Workshop in Company", d: "El brochure web de la versión para empresas: qué es, cómo se trabaja en las 4 horas, qué incluye y testimonios de quienes participaron.", img: "img/casos/wic-brochure-web.webp", bar: "enterx.pe/brochure/workshop-in-company", link: "https://www.enterx.pe/brochure/workshop-in-company"}
     ]},
   "comunidad": {titulo: "La comunidad de EnterX", marca: "EnterX", tipo: "Trabajo", anio: "2026",
@@ -1166,6 +1178,7 @@ function vistaProyecto(a, k) {
     : x.tipo === 'post' ? `<section class="sec-b"><header class="sec-h"><span>0${g + 1}</span><div><h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}</div></header><div class="split lado post"><div class="post-copy"><span class="split-ey">Copy de la publicación</span>${x.copy.map(c => `<p>${c}</p>`).join('')}</div><div class="lado-vis">${visHtml({...x, tipo: 'tel'})}</div></div></section>`
     : x.tipo === 'scroll' ? `<div class="split"><div class="split-txt"><span class="split-ey">${x.ey}</span><h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}<small>Desliza dentro de la ventana para recorrerla ↕</small>${x.link ? `<a class="web-abrir" href="${x.link}" target="_blank" rel="noopener">Ver la página ↗</a>` : ''}</div><figure class="mw"><div class="mw-bar"><i></i><i></i><i></i><b>${x.bar}</b></div><div class="mw-scroll" tabindex="0"><img loading="lazy" src="${x.img}" alt="${x.t}"></div></figure></div>`
     : x.tipo === 'destaca' ? `<div class="split destaca"><div class="split-txt"><span class="split-ey">${x.ey}</span><h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}</div><figure class="destaca-img"><img loading="lazy" src="${x.img}" alt="${x.t}"></figure></div>`
+    : x.tipo === 'escala' ? `<div class="escala"><span class="esc-ey">Cómo escaló</span><div class="esc-fila"><div class="esc-c"><b>${x.de[0]}</b><small>${x.de[1]}</small></div><span class="esc-f" aria-hidden="true"></span><div class="esc-c esc-a"><b>${x.a[0]}</b><small>${x.a[1]}</small></div></div>${x.d ? `<p>${x.d}</p>` : ''}</div>`
     : x.tipo === 'cambio' ? `<section class="sec-b"><header class="sec-h"><span>0${g + 1}</span><div><h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}</div></header><div class="cambio"><figure><div class="cb-c"><img src="${x.antes[0]}" alt="${x.antes[1]}"></div><figcaption>${x.antes[1]}</figcaption></figure><span class="cb-f">→</span>${x.despues.map(([f, c]) => `<figure><div class="cb-c"><img src="${f}" alt="${c}"></div><figcaption>${c}</figcaption></figure>`).join('')}</div></section>`
     : x.tipo === 'web' ? `<div class="split web-sec"><div class="split-txt"><span class="split-ey">${x.ey}</span><h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}<small>Desliza dentro de la ventana para recorrerlo ↕</small><a class="web-abrir" href="${x.src}" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a></div><figure class="mw"><div class="mw-bar"><i></i><i></i><i></i><b>${x.bar || 'Vista previa'}</b></div><div class="mw-web"><iframe loading="lazy" src="${x.src}" title="${x.t}"></iframe></div></figure></div>`
     : `<section class="sec-b"><header class="sec-h"><span>0${g + 1}</span><div><h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}</div>${x.tipo === 'carrusel' ? '<div class="carr-nav"><button aria-label="Anterior">←</button><button aria-label="Siguiente">→</button></div>' : ''}</header><div class="sec-${x.tipo}">${x.imgs.map(([f, c]) => `<figure><button class="sec-zoom" aria-label="${c}"><img loading="lazy" src="${f}" alt="${c}" data-cap="${c}"></button>${x.tipo === 'fila' ? `<figcaption>${c}</figcaption>` : ''}</figure>`).join('')}</div></section>`).join('')}</div>` : '';
