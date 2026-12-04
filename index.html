@@ -575,6 +575,7 @@ b,strong,h1,h2,h3,dt,th{font-weight:600}
 .fila-cap{text-align:center;font-size:.84rem;color:var(--gris);margin:18px 0 0}
 @media (max-width:760px){.hist-i.cruce{--ch:300px}.hist-i.cruce:has(.hist-tel){--ch:420px}}
 .hist-nota{display:block;font-size:.8rem;color:var(--gris);border-left:2px solid var(--linea);padding-left:10px;margin-top:6px}
+.hist-dato{display:block;margin-top:8px;padding:16px 18px;border-radius:14px;background:#fff4e5;border-left:3px solid #ff8a1f;color:#3a2a14;font-size:.94rem;line-height:1.55}.hist-dato b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#d96a00;margin-bottom:4px}
 .hist-cita{font-size:clamp(1.2rem,2.2vw,1.6rem);letter-spacing:-.01em;line-height:1.3;text-align:center;max-width:720px;margin:20px auto 6px;font-weight:500}
 @media (max-width:760px){.hist-c{grid-template-columns:1fr}.hist-c:nth-child(even) .hist-t{order:0}}
 .sld-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;font-size:.82rem;color:var(--gris)}
@@ -596,13 +597,15 @@ b,strong,h1,h2,h3,dt,th{font-weight:600}
 .lap-base{height:16px;margin:0 -7%;background:linear-gradient(#dcdde0,#b5b7bc);border-radius:0 0 18px 18px;position:relative}
 .lap-base::after{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:15%;height:6px;background:#a6a8ad;border-radius:0 0 8px 8px}
 .lap figcaption{font-size:.84rem;color:var(--gris);text-align:center;margin-top:14px}
-.desfs{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin:30px 0 20px}
+.desfs{display:grid;grid-template-columns:1fr;gap:0;margin:30px 0 20px}
+.desf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,60px);align-items:center;padding:34px 0;border-top:1px solid var(--linea)}.desf:first-child{border-top:0}
+@media (max-width:760px){.desf{grid-template-columns:1fr}}
 @media (max-width:860px){.desfs{grid-template-columns:1fr}}
-.desf header{display:flex;gap:18px;align-items:baseline;margin-bottom:22px}
+.desf header{display:block;margin:0}
 .desf-n{font-size:.8rem;font-weight:600;color:#3f97c9;letter-spacing:.1em}
-.desf h3{font-size:1.15rem;font-weight:600;letter-spacing:-.02em}
+.desf h3{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:600;letter-spacing:-.03em;line-height:1.05;margin:8px 0 10px}
 .desf p{font-size:.92rem;color:var(--gris);margin-top:4px}
-.desf-fotos{display:grid;grid-template-columns:repeat(3,minmax(0,96px));gap:12px}
+.desf-fotos{display:grid;grid-template-columns:repeat(3,minmax(0,150px));gap:16px;justify-content:center}
 .desf-f{border:0;background:#fff;cursor:default;padding:5px;pointer-events:none;border-radius:6px;box-shadow:0 24px 40px -22px rgba(0,0,0,.5);transform:rotate(var(--r));transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
 .desf-f img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
 .desf-f:hover,.desf-f:focus-visible{transform:rotate(0) translateY(-10px) scale(1.04);box-shadow:0 34px 50px -24px rgba(0,0,0,.55);position:relative;z-index:2}
@@ -943,14 +946,14 @@ const P = {
   "comunidad": {titulo: "La comunidad de EnterX", marca: "EnterX", tipo: "Trabajo", anio: "2026",
     portada: "img/enterx/comunidad.webp",
     resumen: "Espacios gratuitos para acercar a la comunidad antes de cualquier venta.",
-    historia: [["01 · El punto de partida", "Posicionarnos sin pauta y crear comunidad", ["Al inicio, el reto de EnterX era posicionarse de forma orgánica y construir una comunidad. La primera apuesta fueron los OpenTalks: charlas gratuitas con referentes del mundo del software y la tecnología, de empresas como Vercel y Meta."], [["img/enterx/opentalks.webp", "OpenTalks"]]], ["02 · El análisis", "Mucha gente, pero no la nuestra", ["Analicé los resultados: los OpenTalks tenían buena acogida y se conectaba mucha gente, pero no llegábamos a nuestro público objetivo.", "Así que reformulé el concepto y lo convertí en OpenLabs: talleres virtuales gratuitos y prácticos, pensados para acercarnos a posibles leads."], [["img/enterx/openlabs-logo.webp", "OpenLabs"]]], ["03 · Los talleres", "Aprender haciendo", ["Creamos talleres como «Construye tu dashboard de negocio con IA» y «Crea tu primer workflow con IA», este último con Bruno Díaz como expositor."], [["img/casos/openlabs.webp", "OpenLabs: dashboard con IA"], ["img/enterx/openlabs-02.webp", "OpenLabs #02: crea tu primer workflow con IA"]]], ["04 · La operación", "Luma y Meta Ads", ["Creé el calendario de EnterX en Luma para reunir todos nuestros eventos y que la gente se inscriba en un solo lugar.", "Diseñé las piezas gráficas de la campaña de Meta Ads que llevaba a esas inscripciones, y me encargué de la comunicación, los recordatorios y la distribución de grabaciones por WhatsApp y YouTube."], [["img/p/comunidad/luma.webp", "Calendario de EnterX en Luma"]]], ["05 · El resultado", "De la comunidad al workshop", ["Vamos por buen camino: personas que llegaron por los OpenLabs se inscribieron después al workshop pagado.", "Mi trabajo es mantener la comunidad activa y convertirla en una fuente de posibles clientes."], [["img/p/workshop/oct-2.webp", "Edición de octubre del workshop"]]]],
+    historia: [["01 · El punto de partida", "Posicionarnos sin pauta y crear comunidad", ["Al inicio, el reto de EnterX era posicionarse de forma orgánica y construir una comunidad. La primera apuesta fueron los OpenTalks: charlas gratuitas con referentes del mundo del software y la tecnología, de empresas como Vercel y Meta."], [["img/enterx/opentalks.webp", "OpenTalks"]]], ["02 · El análisis", "Mucha gente, pero no la nuestra", ["Analicé los resultados: los OpenTalks tenían buena acogida y se conectaba mucha gente, pero no llegábamos a nuestro público objetivo.", "Así que reformulé el concepto y lo convertí en OpenLabs: talleres virtuales gratuitos y prácticos, pensados para acercarnos a posibles leads."], [["img/enterx/openlabs-logo.webp", "OpenLabs"]]], ["03 · Los talleres", "Aprender haciendo", ["Creamos talleres como «Construye tu dashboard de negocio con IA» y «Crea tu primer workflow con IA», este último con Bruno Díaz como expositor."], [["img/casos/openlabs.webp", "OpenLabs: dashboard con IA"], ["img/enterx/openlabs-02.webp", "OpenLabs #02: crea tu primer workflow con IA"]]], ["04 · La operación", "Luma y Meta Ads", ["Creé el calendario de EnterX en Luma para reunir todos nuestros eventos y que la gente se inscriba en un solo lugar.", "Diseñé las piezas gráficas de la campaña de Meta Ads que llevaba a esas inscripciones, y me encargué de la comunicación, los recordatorios y la distribución de grabaciones por WhatsApp y YouTube."], [["img/p/comunidad/luma.webp", "Calendario de EnterX en Luma"]]], ["05 · El resultado", "De la comunidad al workshop", ["Vamos por buen camino: personas que llegaron por los OpenLabs se inscribieron después al workshop pagado.", "Mi trabajo es mantener la comunidad activa y convertirla en una fuente de posibles clientes.", "<span class=\"hist-dato\"><b>Dato curioso</b>El workshop, que nació como idea mía, se convirtió en nuestro motor para cerrar la brecha que teníamos en el pipeline, donde no ingresaban suficientes leads. Y fue más allá: hoy es una fuente importante de ingresos para EnterX.</span>"], [["img/p/workshop/oct-2.webp", "Edición de octubre del workshop"]]]],
     imgs: []},
   "alumni-night": {titulo: "Enter Alumni Night: ceremonia de graduación", marca: "Enter Tech School", tipo: "Trabajo", anio: "2026",
-    portada: "img/p/alumni-night/anuncio.webp",
+    portada: "img/p/alumni-night/anuncio-bn.webp",
     resumen: "Piezas e invitaciones para la ceremonia de graduación de Enter Tech School.",
     hice: ["Ayudé al equipo de Enter Tech School a crear las piezas del Enter Alumni Night.", "Diseñé las invitaciones personalizadas para los instructores."],
     imgs: [],
-    secciones: [{tipo: "fila", t: "El evento y las invitaciones", imgs: [["img/p/alumni-night/anuncio.webp", "Anuncio del evento"], ["img/p/alumni-night/invitacion.webp", "Invitación a instructores"]]}]},
+    secciones: [{tipo: "fila", t: "El evento y las invitaciones", imgs: [["img/p/alumni-night/anuncio-bn.webp", "Anuncio del evento"], ["img/p/alumni-night/invitacion-bn.webp", "Invitación a instructores"]]}]},
   "impulsa": {titulo: "Tour de la Moda: la edición Cusco", marca: "Chio Lecca Fashion School", tipo: "Trabajo", anio: "2024",
     portada: "img/cards/chiolecca.webp",
     resumen: "Gestioné la edición Cusco desde Lima: aliados, local, inscripciones, contenidos, prensa e invitados.",
@@ -1061,7 +1064,7 @@ const P = {
       {tipo: "fila", t: "Para Innova Schools", d: "El manual de comunicación inclusiva, hecho con dos compañeros, y la presentación de cultura y beneficios.", imgs: [["img/p/inclusiva/plan.webp", "Manual de comunicación inclusiva"], ["img/p/cultura/lamina-1.webp", "Presentación de cultura y beneficios"]]}
     ]},
   "kallpa": {titulo: "Boletín de responsabilidad social para Kallpa", marca: "Kallpa Generación", tipo: "Personal", anio: "2023",
-    portada: "img/p/kallpa/boletin.webp",
+    portada: "img/cards/kallpa.webp",
     resumen: "Prueba de redacción y diseño para un proceso de selección.",
     reto: "Contar en una sola pieza cómo el programa social de Kallpa en Chilca ayudó a siete artesanas a crear su propia marca.",
     hice: ["Redacté y diseñé el boletín de noviembre 2023 sobre QORIKILLA, la marca de Manos Chilcanas: su llegada al Boulevard de Asia, la formación de más de 300 horas y el impacto en la comunidad."],
