@@ -425,6 +425,19 @@ b,strong,h1,h2,h3,dt,th{font-weight:600}
 .mw-scroll:focus-visible{box-shadow:inset 0 0 0 3px #3f97c9}
 .mw-scroll img{display:block;width:100%;height:auto}
 @media (max-width:760px){.split{grid-template-columns:1fr}.split .mw{order:-1}}
+.secs{margin:10px 0 30px}
+.sec-b{margin:46px 0}
+.sec-h{display:flex;gap:16px;align-items:baseline;margin-bottom:20px}
+.sec-h span{font-size:.8rem;color:var(--acento);font-variant-numeric:tabular-nums}
+.sec-h h3{font-size:clamp(1.25rem,2.2vw,1.7rem);letter-spacing:-.02em;margin:0 0 6px}
+.sec-h p{color:var(--gris);margin:0;line-height:1.5;max-width:60ch}
+.sec-b figure{margin:0}
+.sec-zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.sec-zoom img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 24px 46px -26px rgba(20,30,60,.4);transition:transform .3s}
+.sec-zoom:hover img{transform:translateY(-3px)}
+.sec-fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.sec-fila figcaption{font-size:.84rem;color:var(--gris);margin-top:10px}
+.secs .deck{margin:46px 0}
 .lap{margin:30px auto 10px;width:min(900px,100%)}
 .lap-tapa{border:12px solid #18181b;border-bottom-width:18px;border-radius:18px 18px 6px 6px;background:#18181b;box-shadow:0 40px 60px -30px rgba(0,0,0,.5)}
 .lap-bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#f1f1f3;border-radius:6px 6px 0 0}
@@ -645,13 +658,20 @@ const AREAS = [
 const P = {
   "enterx": {titulo: "EnterX: una marca para empresas, desde cero", marca: "ENTER", tipo: "Trabajo", anio: "2026",
     portada: "img/enterx/logo-portada.webp",
-    pantallaTxt: ["Manual de marca", "La marca, explicada en un solo lugar", "Un documento navegable que reúne qué es EnterX, qué significa el símbolo, cómo habla la marca y sus reglas de uso, para que cualquier equipo la aplique igual."],
+    pantallaTxt: ["Manual de marca", "La marca, explicada en un solo lugar", "Un documento navegable que reúne qué es EnterX, qué significa el isotipo en su primera versión, cómo habla la marca y sus reglas de uso, para que cualquier equipo la aplique igual."],
     pantalla: ["img/p/enterx/manual-marca.webp", "EnterX · Manual de marca"],
     resumen: "Concepto, identidad, voz de marca, merch y materiales para la unidad B2B de ENTER.",
-    reto: "ENTER necesitaba hablarle a empresas con una marca propia, distinta a la de su escuela para estudiantes.",
+    reto: "ENTER necesitaba hablarle a empresas con una marca propia, distinta a la de su escuela para estudiantes, y lanzarla en tiempo récord. El lanzamiento estuvo a mi cargo, desde la estrategia hasta la operación.",
     hice: ["Concepto, identidad visual y voz de marca, aplicados a papelería, tarjetas, fotocheck y web.", "Manual de marca navegable: arquitectura, significado del símbolo, propuesta de valor, posicionamiento, voz y tono, paleta y reglas de uso.", "Merch: tote bag, tarjetero para celular, libreta «Pensar mejor. Ejecutar mejor.» y flyer.", "Brochures y materiales para cada servicio.", "Banners y mensajes de marca para web, eventos y Luma: «Todos usan IA. Pocos generan valor.»"],
     res: "Una marca con su propia línea de servicios (workshops, Workshop in Company y Cotiza) y presencia en web, redes y eventos.",
-    imgs: [["img/p/enterx/papeleria-mockup.webp", "Sistema de marca aplicado: web, taza, tarjetas, libreta, lapicero y fotocheck"], ["img/p/enterx/banner-1.webp", "Banner: «Todos usan IA. Pocos generan valor.»"], ["img/p/enterx/banner-2.webp", "Banner: «Conviértete en el 5% que genera valor.»"], ["img/p/enterx/logo-claro.webp", "Logo en versión clara, para fondos oscuros"], ["img/p/enterx/logo-oscuro.webp", "Logo en versión oscura, para fondos claros"], ["img/p/enterx/isotipo.webp", "Isotipo: la X de esferas metálicas y el punto rojo"], ["img/casos/enterx-merch.webp", "Merch de EnterX"], ["img/servicios/branding-enterx.webp", "Logotipo de EnterX"], ["img/casos/enterx-brochure.webp", "Brochure de EnterX"], ["img/enterx/enter-soluciones.webp", "Banner Enter Soluciones"], ["img/casos/enterx-tote-arte.webp", "Arte del tote para serigrafía"], ["img/casos/enterx-tote.webp", "Tote bag"]]},
+    imgs: [],
+    secciones: [
+      {tipo: "img", t: "Sistema de marca aplicado", d: "Web, taza, tarjetas, libreta, lapicero y fotocheck con la misma identidad.", imgs: [["img/p/enterx/papeleria-mockup.webp", "Sistema de marca aplicado: web, taza, tarjetas, libreta, lapicero y fotocheck"]]},
+      {tipo: "fila", t: "Logo actualizado", d: "Versión clara, versión oscura e isotipo con el punto rojo.", imgs: [["img/p/enterx/logo-claro.webp", "Logo para fondos oscuros"], ["img/p/enterx/logo-oscuro.webp", "Logo para fondos claros"], ["img/p/enterx/isotipo.webp", "Isotipo actualizado"]]},
+      {tipo: "img", t: "Merch", d: "Mockup final: tote bag, tarjetero para celular, libreta «Pensar mejor. Ejecutar mejor.» y flyer.", imgs: [["img/casos/enterx-merch.webp", "Merch de EnterX"]]},
+      {tipo: "deck", ey: "Brochure · primera versión", t: "El primer brochure", d: "En fondo claro: quiénes somos, el problema de la IA en las empresas, servicios y productos.", imgs: [["img/p/enterx/brochure-v1-1.webp", "Portada"], ["img/p/enterx/brochure-v1-2.webp", "Nosotros"], ["img/p/enterx/brochure-v1-3.webp", "¿IA agéntica?"], ["img/p/enterx/brochure-v1-4.webp", "Servicios"], ["img/p/enterx/brochure-v1-5.webp", "Productos"], ["img/p/enterx/brochure-v1-6.webp", "IA en empresas"]]},
+      {tipo: "deck", ey: "Brochure · versión final", t: "El brochure actual", d: "Pasa al negro y rojo del manual y ordena la oferta en formación, implementación y productos.", imgs: [["img/p/enterx/brochure-v2-1.webp", "Portada"], ["img/p/enterx/brochure-v2-2.webp", "Nosotros"], ["img/p/enterx/brochure-v2-3.webp", "IA en el mundo"], ["img/p/enterx/brochure-v2-4.webp", "Servicios y productos"], ["img/p/enterx/brochure-v2-5.webp", "Implementación y productos"], ["img/p/enterx/brochure-v2-6.webp", "IA en empresas"]]}
+    ]},
   "cetemin": {titulo: "Workbooks de Inglés Técnico para CETEMIN", marca: "EnterX × CETEMIN", tipo: "Trabajo", anio: "2026",
     portada: "img/cetemin/cetemin-x-enter.webp",
     resumen: "Diseño de un producto editorial: ediciones para alumno y docente en dos carreras.",
@@ -1005,8 +1025,11 @@ function vistaProyecto(a, k) {
   const slides = apoyo.filter(([f]) => pista(f) === 'laptop');
   const deck = slides.length >= 3;
   const resto = deck ? apoyo.filter(([f]) => pista(f) !== 'laptop') : apoyo;
-  const deckHtml = deck ? `<div class="deck split"><div class="split-txt"><span class="split-ey">Presentación</span><h3>${(p.deckTxt || [])[0] || 'Recorre la presentación'}</h3>${(p.deckTxt || [])[1] ? `<p>${p.deckTxt[1]}</p>` : ''}<p class="deck-cap">${slides[0][1]}</p><small class="deck-n">1 / ${slides.length}</small>
-    <div class="deck-tira" role="tablist">${slides.map(([f, c], i) => `<button role="tab" aria-label="${c}" class="${i ? '' : 'on'}" data-i="${i}"><img loading="lazy" src="${f}" alt=""></button>`).join('')}</div></div><figure class="mw deck-pc"><div class="mw-bar"><i></i><i></i><i></i><b>Presentación</b></div><button class="ap-img" aria-label="Ver presentación en grande"><span class="mk-pant">${slides.map(([f, c], i) => `<img ${i ? 'loading="lazy" ' : ''}src="${f}" alt="${c}" data-cap="${c}" class="${i ? '' : 'on'}">`).join('')}</span></button></figure></div>` : '';
+  const mkDeck = (sls, ey, h, txt) => `<div class="deck split"><div class="split-txt"><span class="split-ey">${ey}</span><h3>${h}</h3>${txt ? `<p>${txt}</p>` : ''}<p class="deck-cap">${sls[0][1]}</p><small class="deck-n">1 / ${sls.length}</small>
+    <div class="deck-tira" role="tablist">${sls.map(([f, c], i) => `<button role="tab" aria-label="${c}" class="${i ? '' : 'on'}" data-i="${i}"><img loading="lazy" src="${f}" alt=""></button>`).join('')}</div></div><figure class="mw deck-pc"><div class="mw-bar"><i></i><i></i><i></i><b>Presentación</b></div><button class="ap-img" aria-label="Ver presentación en grande"><span class="mk-pant">${sls.map(([f, c], i) => `<img ${i ? 'loading="lazy" ' : ''}src="${f}" alt="${c}" data-cap="${c}" class="${i ? '' : 'on'}">`).join('')}</span></button></figure></div>`;
+  const deckHtml = deck ? mkDeck(slides, 'Presentación', (p.deckTxt || [])[0] || 'Recorre la presentación', (p.deckTxt || [])[1]) : '';
+  const secHtml = p.secciones ? `<div class="secs">${p.secciones.map((x, g) => x.tipo === 'deck' ? mkDeck(x.imgs, x.ey || 'Presentación', x.t, x.d)
+    : `<section class="sec-b"><header class="sec-h"><span>0${g + 1}</span><div><h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}</div></header><div class="sec-${x.tipo}">${x.imgs.map(([f, c]) => `<figure><button class="sec-zoom" aria-label="${c}"><img loading="lazy" src="${f}" alt="${c}" data-cap="${c}"></button>${x.tipo === 'fila' ? `<figcaption>${c}</figcaption>` : ''}</figure>`).join('')}</div></section>`).join('')}</div>` : '';
   const apoyoHtml = apoyo.length ? `<section class="apoyo-sec"><h3>Proceso y material de apoyo</h3>${deckHtml}<div class="apoyo">${resto.map(([f, c], i) => `<figure class="mk mk-${pista(f)}" data-url="${urlDe(f)}" style="--rz:${((i % 3) - 1) * 1.6}deg"><button class="ap-img" aria-label="${c}"><span class="mk-bar"><i></i><i></i><i></i><b>${urlDe(f)}</b></span><span class="mk-pant"><img loading="lazy" src="${f}" alt="${c}" data-cap="${c}"></span><span class="mk-base"></span></button><figcaption>${c}</figcaption></figure>`).join('')}</div></section>` : '';
   const dos = n > 8, n1 = dos ? Math.ceil(n * 0.42) : n;
   const rnd = i => ((Math.sin(i * 12.9898 + k.length * 7.1) * 43758.5453) % 1 + 1) % 1;
@@ -1023,7 +1046,8 @@ function vistaProyecto(a, k) {
     ${p.pantalla ? `<div class="split"><div class="split-txt"><span class="split-ey">${(p.pantallaTxt || [])[0] || 'Vista completa'}</span><h3>${(p.pantallaTxt || [])[1] || p.pantalla[1]}</h3>${(p.pantallaTxt || [])[2] ? `<p>${p.pantallaTxt[2]}</p>` : ''}<small>Desliza dentro de la ventana para recorrerla ↕</small></div><figure class="mw"><div class="mw-bar"><i></i><i></i><i></i><b>${p.pantalla[1]}</b></div><div class="lap-scroll mw-scroll" tabindex="0" aria-label="Vista de ${p.pantalla[1]}: desliza para recorrerla"><img src="${p.pantalla[0]}" alt="Captura completa de ${p.pantalla[1]}"></div></figure></div>` : ''}
     ${p.grupos ? `<div class="desfs">${p.grupos.map(([n, d, ims], g) => `<section class="desf"><header><span class="desf-n">0${g + 1}</span><div><h3>${n}</h3><p>${d}</p></div></header><div class="desf-fotos">${ims.map((f, i) => `<button class="desf-f" style="--r:${[-3, 1.5, 4][i % 3]}deg" aria-label="${n}, foto ${i + 1}"><img loading="lazy" src="${f}" alt="${n}" data-cap="${n}"></button>`).join('')}</div></section>`).join('')}</div>` : ''}
     ${p.giro ? `<div class="vitrina">${p.giro.map(([fr, es, c, t]) => `<figure class="giro ${t}"><div class="giro-esc" tabindex="0" aria-label="${c}: arrastra para girar"><div class="giro-obj"><img class="cara" src="${fr}" alt="${c}, frente" draggable="false"><img class="cara atras${es ? '' : ' espejo'}" src="${es || fr}" alt="${c}, espalda" draggable="false"></div><i class="giro-sombra"></i></div><figcaption>${c} · arrastra para girar</figcaption></figure>`).join('')}</div>` : ''}
-    ${gal && !p.giro ? `<div class="orbita" style="--alto:${n > 8 ? 660 : 560}px"><div class="eje"><i class="tr"></i><i class="fr"></i><span>${k}</span></div>${gal}</div>` : ''}
+    ${secHtml}
+    ${gal && !p.giro && !p.secciones ? `<div class="orbita" style="--alto:${n > 8 ? 660 : 560}px"><div class="eje"><i class="tr"></i><i class="fr"></i><span>${k}</span></div>${gal}</div>` : ''}
     <div class="pdet solo">
       <div class="ptexto"><dl>${bloques}</dl>${p.cita ? `<blockquote class="cita">“${p.cita}”</blockquote>` : ''}${p.link ? `<a class="btn btn-negro" href="${p.link[0]}" target="_blank" rel="noopener">${p.link[1]} ↗</a>` : ''}</div>
       
@@ -1031,7 +1055,7 @@ function vistaProyecto(a, k) {
     ${apoyoHtml}
     ${marcas ? `<div class="marcas">${marcas}</div>` : ''}
     <a class="siguiente" href="#/${a.id}/${sig}"><span>Siguiente proyecto</span><b>${P[sig].titulo} →</b></a>`;
-  const ims = [...cuerpo.querySelectorAll('.orbita img, .desf-f img, .apoyo img, .fan img')];
+  const ims = [...cuerpo.querySelectorAll('.orbita img, .desf-f img, .sec-zoom img, .apoyo img, .fan img')];
   const orb = cuerpo.querySelector('.orbita');
   if (orb) { requestAnimationFrame(() => requestAnimationFrame(() => orb.classList.add('lista')));
     orb.onmousemove = e => { const r = orb.getBoundingClientRect(); orb.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); orb.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); };
@@ -1048,8 +1072,7 @@ function vistaProyecto(a, k) {
     esc.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { ang -= 20; pinta(); } if (e.key === 'ArrowRight') { ang += 20; pinta(); } });
     pinta(); loop();
   });
-  const dk = cuerpo.querySelector('.deck');
-  if (dk) {
+  cuerpo.querySelectorAll('.deck').forEach(dk => {
     const sl = [...dk.querySelectorAll('.mk-pant img')], th = [...dk.querySelectorAll('.deck-tira button')], cap = dk.querySelector('.deck-cap');
     let cur = 0, t;
     const fija = () => { if (sl[0].naturalWidth) dk.querySelector('.deck-pc .mk-pant').style.setProperty('--ar', sl[0].naturalWidth + '/' + sl[0].naturalHeight); };
@@ -1059,7 +1082,7 @@ function vistaProyecto(a, k) {
     th.forEach((b, i) => b.onclick = () => { ir(i); auto(); });
     dk.querySelector('.deck-pc .ap-img').onclick = () => abrirLB(sl.map(x => ({src: x.src, cap: x.dataset.cap})), cur);
     auto();
-  }
+  });
   cuerpo.querySelectorAll('.mk').forEach(fg => {
     const im = fg.querySelector('img');
     const decide = () => { if (!fg.classList.contains('mk-auto')) return; const r = im.naturalHeight / im.naturalWidth; fg.classList.remove('mk-auto'); fg.classList.add(r > 1.45 ? 'mk-tel' : 'mk-nav'); };
@@ -1068,7 +1091,7 @@ function vistaProyecto(a, k) {
     fg.addEventListener('mousemove', e => { const b = fg.getBoundingClientRect(); fg.style.setProperty('--ry', (((e.clientX - b.left) / b.width - .5) * 14).toFixed(1) + 'deg'); fg.style.setProperty('--rx', ((.5 - (e.clientY - b.top) / b.height) * 10).toFixed(1) + 'deg'); });
     fg.addEventListener('mouseleave', () => { fg.style.setProperty('--rx', '0deg'); fg.style.setProperty('--ry', '0deg'); });
   });
-  ims.forEach((im, i) => (im.closest('.astro') || im.closest('.desf-f') || im.closest('.ap-img') || im.closest('.naipe') || im).onclick = () => abrirLB(ims.map(x => ({src: x.src, cap: x.dataset.cap})), i));
+  ims.forEach((im, i) => (im.closest('.astro') || im.closest('.desf-f') || im.closest('.sec-zoom') || im.closest('.ap-img') || im.closest('.naipe') || im).onclick = () => abrirLB(ims.map(x => ({src: x.src, cap: x.dataset.cap})), i));
 }
 function ruta() {
   const m = location.hash.match(/^#\/([\w-]+)(?:\/([\w-]+))?/);
