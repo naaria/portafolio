@@ -737,6 +737,8 @@ b,strong,h1,h2,h3,dt,th{font-weight:600}
 .q-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 4px;padding:0}
 .q-chips li{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:500;color:#1f5f86;background:#e3f3fb;border-radius:999px;padding:7px 14px 7px 8px}
 .q-chips i{font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.02em;display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border-radius:999px;background:#fff;color:#1f5f86}
+.tag-anio{display:inline-block;margin-left:6px;font-size:.72rem;font-weight:700;letter-spacing:.03em;background:var(--tinta);color:#fff;border-radius:999px;padding:3px 10px;vertical-align:middle}
+.dest-txt .tag-anio{margin:0;align-self:flex-start}
 /* --- Ajustes móvil --- */
 .hist-hice{max-width:760px;margin:10px auto 0}.hist-t p b{font-weight:600;color:var(--tinta)}
 body{overflow-x:clip}
@@ -810,14 +812,15 @@ body{overflow-x:clip}
 
 <section class="pad" id="destacados">
   <span class="rotulo">casos_destacados</span>
-  <h2 class="titulo">Cuentas que llevé de principio a fin, <em>de la conversación con el cliente al resultado.</em></h2>
+  <h2 class="titulo">Mis casos en ENTER, 2025&nbsp;–&nbsp;2026: <em>de la conversación con el cliente al resultado.</em></h2>
+  <p class="bajada">Desde 2025 trabajo a tiempo completo en ENTER: primero en Enter Tech School y luego en EnterX, su unidad para empresas. Estos son los proyectos que llevé de principio a fin.</p>
   <div class="dest-grid" id="destGrid"></div>
 </section>
 
 <section class="pad" id="mi-trabajo">
   <span class="rotulo">mi_trabajo</span>
-  <h2 class="titulo">Todo mi trabajo por área, <em>y entra a lo que te interese.</em></h2>
-  <p class="bajada">Cada área reúne sus proyectos. En cada proyecto encontrarás el reto, lo que hice, el resultado y las piezas.</p>
+  <h2 class="titulo">Todo mi trabajo por área, <em>de 2020 a hoy.</em></h2>
+  <p class="bajada">Aquí está todo: ENTER, freelance, prácticas y proyectos de la universidad, con el año de cada uno. En cada proyecto encontrarás el reto, lo que hice, el resultado y las piezas.</p>
   <div class="areas" id="areas"></div>
 </section>
 
@@ -1009,7 +1012,7 @@ const P = {
     res: "Más interacción, de forma orgánica: la publicación en Textilinca llegó a 181 likes y la sesión de fotos corporativa a 135 likes y 10 comentarios.",
     imgs: [],
     secciones: [{tipo: "feed", t: "El orden del feed", d: "Así se veía su perfil: un ritmo que alterna moda, viajes, eventos y comunidad. Las piezas sueltas son las que marcaron cada etapa.", feeds: [["Moda y viajes", ["img/p/chio-personal/f01.webp", "img/p/chio-personal/f02.webp", "img/p/chio-personal/f03.webp", "img/p/chio-personal/f04.webp", "img/p/chio-personal/f05.webp", "img/p/chio-personal/f06.webp", "img/p/chio-personal/f07.webp", "img/p/chio-personal/f08.webp", "img/p/chio-personal/f09.webp", "img/p/chio-personal/f10.webp", "img/p/chio-personal/f11.webp", "img/p/chio-personal/f12.webp"], [5]], ["Navidad y eventos", ["img/p/chio-personal/f13.webp", "img/p/chio-personal/f14.webp", "img/p/chio-personal/f15.webp", "img/p/chio-personal/f16.webp", "img/p/chio-personal/f17.webp", "img/p/chio-personal/f18.webp", "img/p/chio-personal/f19.webp", "img/p/chio-personal/f20.webp", "img/p/chio-personal/f21.webp", "img/p/chio-personal/f22.webp", "img/p/chio-personal/f23.webp", "img/p/chio-personal/f24.webp"], [6]]]}, {tipo: "carrusel", t: "Posts para su Instagram", d: "Eventos, alianzas, imagen personal y comunidad, con el engagement orgánico de cada pieza.", imgs: [["img/p/chio-personal/imagen-personal.webp", "Imagen personal", "♥ 70 · 💬 3"], ["img/p/chio-personal/textilinca.webp", "En Textilinca, con las incubas de la escuela", "♥ 181 · 💬 3"], ["img/p/chio-personal/forum-highlights.webp", "Highlights de septiembre: Fórum Internacional", "♥ 49"], ["img/p/chio-personal/forum-ponentes.webp", "Recepción de ponentes del Fórum Internacional", "♥ 93 · 💬 2"], ["img/p/chio-personal/sesion-corporativa.webp", "Sesión de fotos corporativa", "♥ 135 · 💬 10"], ["img/p/chio-personal/latinoamerica.webp", "Encuentro con talento latinoamericano", "♥ 73"], ["img/p/chio-personal/cafe-con-chio.webp", "Café con Chio", "♥ 99 · 💬 4"]]}]},
-  "oslo": {titulo: "Contenido para Oslo Languages", marca: "Oslo Languages", tipo: "Freelance", anio: "2024",
+  "oslo": {titulo: "Contenido para Oslo Languages", marca: "Oslo Languages", tipo: "Freelance", anio: "2023",
     portada: "img/cards/oslo.webp",
     resumen: "Estrategia digital, concepto creativo y posts para una academia de idiomas.",
     reto: "El cliente vivía en Oslo y quería lanzar su academia de inglés para llegar a más personas, sobre todo a jóvenes. Para eso quería empezar en redes sociales y construir ahí su presencia.",
@@ -1066,7 +1069,7 @@ const P = {
     resumen: "Espacios gratuitos para acercar a la comunidad antes de cualquier venta.",
     historia: [["01 · El punto de partida", "Posicionarnos sin pauta y crear comunidad", ["Al inicio, el reto de EnterX era posicionarse de forma orgánica y construir una comunidad. La primera apuesta fueron los OpenTalks: charlas gratuitas con referentes del mundo del software y la tecnología, como Carlos Piñan (Meta), Luis Espinoza (Somnio Software) y Railly Hugo (Vercel).", "Yo era la host: presentaba a los ponentes, guiaba la conversación y moderaba las preguntas del público."], [["img/enterx/opentalks.webp", "OpenTalks"], ["img/enterx/opentalks-ponentes.webp", "OpenTalks: charlas sobre IA y desarrollo"], ["img/enterx/opentalks-en-vivo.webp", "OpenTalks en vivo, con Railly Hugo como ponente"]]], ["02 · El análisis", "Mucha gente, pero no la nuestra", ["Analicé los resultados: los OpenTalks tenían buena acogida y se conectaba mucha gente, pero no llegábamos a nuestro público objetivo.", "Así que reformulé el concepto y lo convertí en OpenLabs: talleres virtuales gratuitos y prácticos, pensados para acercarnos a posibles leads."], [["img/enterx/openlabs-logo.webp", "OpenLabs"]]], ["03 · Los talleres", "Aprender haciendo", ["Creamos talleres como «Construye tu dashboard de negocio con IA» y «Crea tu primer workflow con IA», este último con Bruno Díaz como expositor."], [["img/casos/openlabs.webp", "OpenLabs: dashboard con IA"], ["img/enterx/openlabs-02.webp", "OpenLabs #02: crea tu primer workflow con IA"]]], ["04 · La operación", "Luma y Meta Ads", ["Creé el calendario de EnterX en Luma para reunir todos nuestros eventos y que la gente se inscriba en un solo lugar.", "Diseñé las piezas gráficas de la campaña de Meta Ads que llevaba a esas inscripciones, y me encargué de la comunicación, los recordatorios y la distribución de grabaciones por WhatsApp y YouTube."], [["img/p/comunidad/luma.webp", "Calendario de EnterX en Luma"]]], ["05 · El resultado", "De la comunidad al workshop", ["Vamos por buen camino: personas que llegaron por los OpenLabs se inscribieron después al workshop pagado.", "Mi trabajo es mantener la comunidad activa y convertirla en una fuente de posibles clientes.", "<span class=\"hist-dato\"><b>Dato curioso</b>El workshop empezó como una idea que propuse al equipo y, entre todos, lo convertimos en el motor para cerrar la brecha del pipeline, donde no ingresaban suficientes leads. Con el tiempo, también se volvió una fuente importante de ingresos para EnterX.</span>"], [["img/p/workshop/oct-2.webp", "Edición de octubre del workshop"]]]],
     imgs: []},
-  "alumni-night": {titulo: "Enter Alumni Night: ceremonia de graduación", marca: "Enter Tech School", tipo: "Trabajo", anio: "2026",
+  "alumni-night": {titulo: "Enter Alumni Night: ceremonia de graduación", marca: "Enter Tech School", tipo: "Trabajo", anio: "2025",
     portada: "img/p/alumni-night/anuncio-bn.webp",
     resumen: "Piezas e invitaciones para la ceremonia de graduación de Enter Tech School.",
     hice: ["Ayudé al equipo de Enter Tech School a crear las piezas del Enter Alumni Night.", "Diseñé las invitaciones personalizadas para los instructores.", "Diseñé los letreros para las fotos de la noche, como el birrete de Enter Alumni.", "Diseñé el certificado de los egresados."],
@@ -1173,7 +1176,7 @@ const P = {
       {tipo: "destaca", ey: "Notimin", t: "Grabando en planta", d: "Apoyé grabando para Notimin, la sección de noticias interna del equipo académico. Las grabaciones son de uso interno, así que aquí va la prueba de que estuve ahí, con casco y todo.", img: "img/cetemin/grabando-notimin.webp", foto: true},
       {tipo: "destaca", ey: "Mascota", t: "El Ceteminero", d: "Creé una mascota, a la que de cariño llamé «Ceteminero», para darle a la comunicación interna un tono cercano y divertido.", img: "img/cetemin/mascota.webp", fondo: true}
     ]},
-  "prssa": {titulo: "PRSSA USMP: contenido, eventos y comunicación", marca: "PRSSA USMP", tipo: "Prácticas", anio: "2020",
+  "prssa": {titulo: "PRSSA USMP: contenido, eventos y comunicación", marca: "PRSSA USMP", tipo: "Prácticas", anio: "2020 – 2021",
     portada: "img/p/prssa/premios-1.webp",
     resumen: "Redes, el evento virtual DesBloque y proyectos de comunicación del capítulo de estudiantes de relaciones públicas de la USMP.",
     hice: ["Co-encargada de redes sociales y de Responsabilidad Social del capítulo.", "Lideré el Club de Idiomas.", "Cogestioné las redes y los contenidos de «DesBloque: crisis y marketing digital», un evento virtual del capítulo con ponentes invitadas: piezas para Facebook e Instagram, presentación de ponentes y convocatoria a la inscripción.", "Trabajé también en el logo del evento.", "Diseñé y redacté la serie «PRSSA: premios y logros», sobre los Star Chapter Awards 2017 y 2021 que PRSSA National otorgó al capítulo.", "Con dos compañeros, creé un manual de comunicación inclusiva para Innova Schools.", "Diseñé una presentación de cultura y beneficios para Innova Schools, para atraer talento y fortalecer su imagen como empleador."],
@@ -1254,16 +1257,17 @@ lb.onclick = e => { if (e.target === lb) lb.classList.remove('abierto'); };
 
 
 /* --- Casos destacados --- */
+const anioChip = p => p.anio ? `<span class="tag-anio">${p.anio}</span>` : '';
 const DEST = [
   ['marca', 'enterx', 'EnterX · B2B', 'Gestiono la relación con clientes corporativos y stakeholders: propuestas, presentaciones y seguimiento.'],
   ['marca', 'cetemin', 'CETEMIN · cliente', 'Del brief a los workbooks listos para el aula: sistema visual, tres carreras y versiones alumno y docente.'],
-  ['eventos', 'impulsa', 'Chio Lecca · prensa', 'Gestioné la edición Cusco desde Lima: aliados, local, inscripciones, prensa e invitados, para unas 150 personas.'],
-  ['marca', 'alexander', 'Alexander Construye · cliente', 'Del diagnóstico al rebranding completo, presentado al cliente y aplicado en web, redes y merch.', 'img/p/alexander/merch-1.webp']
+  ['contenido', 'enter-redes', 'Enter Tech School · redes', 'Lideré el contenido orgánico de la escuela hasta el mayor engagement entre bootcamps y escuelas de tecnología.'],
+  ['eventos', 'pbf', 'ENTER · feria', 'Propuse la primera feria presencial de ENTER y la coordiné de principio a fin: concepto, proveedores, merch y contenido.']
 ];
 $('#destGrid').innerHTML = DEST.map(([a, k, cli, frase, img], i) => `
   <a class="dest-card" href="#/${a}/${k}">
     <div class="dest-img"><img loading="lazy" src="${img || P[k].portada}" alt="" style="object-position:${P[k].pos || 'center'}"></div>
-    <div class="dest-txt"><span class="dest-n">0${i + 1} · ${cli}</span><h3>${P[k].titulo}</h3><p>${frase}</p><span class="area-ver">Ver el caso →</span></div>
+    <div class="dest-txt"><span class="dest-n">0${i + 1} · ${cli}</span>${anioChip(P[k])}<h3>${P[k].titulo}</h3><p>${frase}</p><span class="area-ver">Ver el caso →</span></div>
   </a>`).join('');
 
 /* --- Áreas en la página --- */
@@ -1282,8 +1286,8 @@ $('#areas').innerHTML = AREAS.map(a => `
 
 /* --- Visor por áreas y proyectos --- */
 const visor = $('#visor'), cuerpo = $('#cuerpo'), migas = $('#migas');
-const tag = p => `<span class="tag-tipo">${p.tipo}</span>`;
-const meta = p => [p.marca, p.anio].filter(Boolean).join(' · ');
+const tag = p => `<span class="tag-tipo">${p.tipo}</span>${anioChip(p)}`;
+const meta = p => p.marca || '';
 const skillDoc = '<div class="sk"><div class="pg"><div><b>SKILL</b></div></div></div>';
 function vistaArea(a) {
   migas.innerHTML = `<a href="#mi-trabajo" data-cerrar>mi_trabajo</a><span>/</span><b>${a.carpeta}</b>`;
