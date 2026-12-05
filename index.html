@@ -1257,6 +1257,8 @@ lb.onclick = e => { if (e.target === lb) lb.classList.remove('abierto'); };
 
 
 /* --- Casos destacados --- */
+const anios = p => (String(p.anio || '').match(/\d{4}/g) || ['0']).map(Number);
+AREAS.forEach(a => a.proyectos.sort((x, y) => Math.max(...anios(P[y])) - Math.max(...anios(P[x])) || Math.min(...anios(P[y])) - Math.min(...anios(P[x]))));
 const anioChip = p => p.anio ? `<span class="tag-anio">${p.anio}</span>` : '';
 const DEST = [
   ['marca', 'enterx', 'EnterX · B2B', 'Gestiono la relación con clientes corporativos y stakeholders: propuestas, presentaciones y seguimiento.'],
